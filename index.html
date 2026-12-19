@@ -239,9 +239,31 @@ header{padding:20px 22px}.burger{order:0}.pill{order:1;padding-right:34px}
 .hero h1{font-size:clamp(44px,12.2vw,64px);white-space:nowrap}
 .hero h1 .grey{white-space:normal}
 @media(max-width:430px){.pill{padding-right:30px}}
+
+/* pull cord matched to reference screenshot */
+#cord{right:23px;width:44px;height:134px;overflow:visible}
+#cord:before{display:none}
+#cord svg{position:absolute;inset:0;width:44px;height:134px;overflow:visible;display:block;pointer-events:none}
+.pill{padding-right:16px}
+@media(max-width:430px){.pill{padding-right:14px}}
 </style></head><body><div id="loader"><div><b id="loadNum">000</b><small>LOADING</small></div></div>
 <header><button class="burger" id="menuBtn" aria-label="Menu"><span><i></i><i></i><i></i></span></button><div class="pill">Local time <b id="clock">--:--</b></div></header>
-<button id="cord" aria-label="Pull for dark mode"><i></i><span>PULL</span></button>
+<button id="cord" aria-label="Pull for dark mode"><svg viewBox="0 0 44 134" aria-hidden="true"><defs>
+<pattern id="ropePat" width="4" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><rect width="4" height="6" fill="#d9cdb4"/><rect width="2" height="6" fill="#a89472"/><rect x="3.2" width=".8" height="6" fill="#7d6c50"/></pattern>
+<linearGradient id="brass" x1="0" x2="1"><stop offset="0" stop-color="#7c5a24"/><stop offset=".32" stop-color="#e3bd72"/><stop offset=".55" stop-color="#b98c3e"/><stop offset="1" stop-color="#65451a"/></linearGradient>
+<radialGradient id="wood" cx=".34" cy=".3" r=".95"><stop offset="0" stop-color="#b9783f"/><stop offset=".38" stop-color="#8a4f24"/><stop offset=".72" stop-color="#5d3317"/><stop offset="1" stop-color="#3c1f0d"/></radialGradient>
+<filter id="cordBlur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.2"/></filter>
+<filter id="hlBlur" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="1.1"/></filter>
+</defs>
+<rect x="20.3" y="-2" width="3.4" height="90" fill="url(#ropePat)" stroke="#8a795c" stroke-width=".45"/>
+<path d="M26 96 C30 104 35 110 35 118 C35 127 30 133 25 133 C20 133 16 128 16 121 C16 112 22 103 26 96Z" fill="#2b1c10" opacity=".28" filter="url(#cordBlur)"/>
+<rect x="18.4" y="86" width="7.2" height="9.5" rx="1.6" fill="url(#brass)" stroke="#5d4218" stroke-width=".5"/>
+<path d="M18.6 89h6.8M18.6 91.8h6.8M18.6 94.4h6.8" stroke="#6d4e1c" stroke-width=".65" opacity=".75"/>
+<path d="M22 94.5 C24.8 101 31.8 108.5 31.8 117.2 C31.8 124.6 27.4 130 22 130 C16.6 130 12.2 124.6 12.2 117.2 C12.2 108.5 19.2 101 22 94.5Z" fill="url(#wood)" stroke="#351c0b" stroke-width=".7"/>
+<path d="M25.5 102 C29 107 31.4 111.5 31.6 117.5 C31.7 124 28 129.2 23.2 129.9 C27 124.5 28.2 113 25.5 102Z" fill="#2e1809" opacity=".34"/>
+<ellipse cx="17.6" cy="114" rx="2.5" ry="8.5" fill="#fff4e2" opacity=".52" filter="url(#hlBlur)" transform="rotate(-13 17.6 114)"/>
+<ellipse cx="18.4" cy="108" rx="1.15" ry="3.4" fill="#ffffff" opacity=".5" filter="url(#hlBlur)" transform="rotate(-16 18.4 108)"/>
+</svg><span>PULL</span></button>
 
 <nav class="overlay" id="menu"><button class="close" data-close aria-label="Close">✕</button>
 <a href="#home"><span>01</span>Home</a>
