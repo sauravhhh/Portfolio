@@ -172,6 +172,27 @@ header{padding:18px 22px}.pill{padding:9px 15px;background:#f4f1edcc}.burger{wid
 .hero .sub{grid-column:1;grid-row:2;margin:14px 0 0;font-size:19px}.hero .cues{grid-column:1;grid-row:3;justify-content:flex-start}
 .hero .btns{grid-column:1;grid-row:4;justify-content:flex-start}.hero .cardlink{grid-column:1;grid-row:5;justify-self:start}}
 @media(max-width:560px){.arch{width:142px;height:180px}.hero{padding-top:88px}h1{font-size:43px}.door{flex-basis:250px}}
+
+/* researched spec: dark hero, compact measured layout */
+:root{--bg:#121110;--ink:#f2ece2;--muted:#b8aa98;--card:#1e1c19;--line:#37312a;--accent:#d6b26e;--gold:#d6b26e;--shadow:0 24px 54px #000a}
+body.dark{--bg:#e8e4e0;--ink:#1a1818;--muted:#6d625d;--card:#f4f1ed;--line:#d8d0c8;--accent:#9a7434;--shadow:0 18px 42px #3d2c1c1c}
+#loader{background:#121110;color:#f2ece2}#loader small{color:#d6b26e}
+body.dark #loader{background:#e8e4e0;color:#1a1818}
+.pill,.burger{background:#24211dcc;color:#f2ece2;border-color:#3a342c}
+body.dark .pill,body.dark .burger{background:#f4f1edcc;color:#1a1818;border-color:#d8d0c8}
+.hero{background:radial-gradient(720px 460px at 50% 18%,#2a241d 0,#121110 62%);padding:88px 22px 44px}
+body.dark .hero{background:#e8e4e0}
+.arch{width:150px;height:190px;border-color:#f2ece2;box-shadow:0 26px 54px #000b}
+.pad{background:#f4efe6;color:#1a1818;border-color:#e2d8c8;width:min(360px,90vw);margin-top:22px;padding:30px 20px 17px}
+.pad .rings i{background:#121110}body.dark .pad .rings i{background:#e8e4e0}
+#count{color:#7a6d5c}.pad small{color:#9a7434}
+h1{font-size:46px}.sub{color:#c9bda9}body.dark .sub{color:#6d625d}
+.cues{color:#b8aa98}body.dark .cues{color:#6d625d}
+.btn{border-color:#f2ece2;color:#f2ece2}.btn.solid{background:#f2ece2;color:#121110}
+body.dark .btn{border-color:#1a1818;color:#1a1818}body.dark .btn.solid{background:#1a1818;color:#f4f1ed}
+.cardlink{color:#d6b26e}body.dark .cardlink{color:#7c5626}
+.checks li{background:transparent}
+@media(max-width:560px){.arch{width:142px;height:180px}.hero{padding-top:88px}h1{font-size:43px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style></head><body><div id="loader"><div><b id="loadNum">000</b><small>LOADING</small></div></div>
 <header><div class="pill"><span class="dot"></span><span id="clock">Assam · --:--</span></div>
