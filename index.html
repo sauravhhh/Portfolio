@@ -246,6 +246,41 @@ header{padding:20px 22px}.burger{order:0}.pill{order:1;padding-right:34px}
 #cord svg{position:absolute;inset:0;width:44px;height:134px;overflow:visible;display:block;pointer-events:none}
 .pill{padding-right:16px}
 @media(max-width:430px){.pill{padding-right:14px}}
+
+/* door open animation: hinged leaf, centered stage, in-place panel */
+:root{--dw:258px}
+@media(max-width:560px){:root{--dw:250px}}
+.doors{padding:14px calc(50vw - var(--dw)/2) 18px;gap:18px}
+.door{flex:0 0 var(--dw);padding:0;background:#171310;border:0;cursor:pointer;font-family:inherit;text-align:center;perspective:1200px;overflow:visible}
+.door .inside{position:absolute;inset:0;border-radius:140px 140px 14px 14px;background:radial-gradient(120% 90% at 50% 18%,#fff6df,#e8c87a 45%,#8a5a24 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#4a2f10;box-shadow:inset 0 0 60px #7a4a1266}
+.door .inside b{font-size:30px;letter-spacing:-.02em}
+.door .inside span{font:700 10px ui-monospace,monospace;letter-spacing:.24em;text-transform:uppercase}
+.door .leaf{position:absolute;inset:0;border-radius:140px 140px 14px 14px;padding:48px 22px 24px;display:flex;flex-direction:column;transform-origin:left center;transform-style:preserve-3d;transition:transform .95s cubic-bezier(.22,.9,.28,1),box-shadow .95s;box-shadow:inset 0 0 0 6px #ffffff18,0 22px 42px #0003;backface-visibility:hidden}
+.door .leaf:before{content:"";position:absolute;inset:16px;border:2px solid #ffffff30;border-radius:126px 126px 10px 10px;pointer-events:none}
+.door:before{display:none}
+.door.opening .leaf,.door.open .leaf{transform:rotateY(-74deg);box-shadow:inset 0 0 0 6px #ffffff18,34px 26px 44px #0006}
+.door .hinge{position:absolute;left:-3px;width:7px;height:44px;border-radius:4px;background:linear-gradient(90deg,#8a6830,#e3c37e,#8a6830);z-index:3;box-shadow:0 2px 6px #0006}
+.door .hinge.h1{top:22%}.door .hinge.h2{bottom:18%}
+.door.dim{filter:saturate(.75) brightness(.92)}
+.indicators{background:color-mix(in srgb,var(--card) 88%,transparent);border:1px solid var(--line);border-radius:999px;padding:9px 16px;width:max-content;margin:14px auto 0;backdrop-filter:blur(8px)}
+.indicators #doorCount{font:700 11px ui-monospace,monospace;letter-spacing:.14em;color:var(--muted);margin-right:6px}
+.door-panel{position:absolute;inset:0;z-index:40;background:var(--bg);color:var(--ink);transform:translateY(103%);transition:transform .72s cubic-bezier(.22,.9,.28,1);overflow:auto;padding:104px 22px 40px;visibility:hidden}
+.door-panel.on{transform:translateY(0);visibility:visible}
+.door-panel .inner{max-width:760px;margin:auto}
+.back-pill{display:inline-flex;align-items:center;gap:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:12px 20px;font:600 15px Onest,sans-serif;cursor:pointer}
+.back-pill:active{transform:scale(.97)}
+.door-panel h3{font-size:clamp(44px,11vw,72px);line-height:1;letter-spacing:-.035em;margin:26px 0 10px}
+.door-panel .plate2{display:inline-block;background:linear-gradient(#e3c37e,#b98f45);color:#3a2a08;font:800 10px ui-monospace,monospace;letter-spacing:.2em;padding:8px 13px;border-radius:7px;text-transform:uppercase}
+.door-panel .desc{color:var(--muted);line-height:1.65;font-size:17px;max-width:560px}
+.proj-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+.proj-card{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:20px;min-height:118px;display:flex;flex-direction:column;justify-content:space-between}
+.proj-card small{font:700 10px ui-monospace,monospace;letter-spacing:.22em;color:var(--muted)}
+.proj-card b{font-size:20px;letter-spacing:-.01em;line-height:1.25}
+.proj-card.live{grid-column:1/-1;background:#141210;color:#f4f1ec;border-color:#141210;text-decoration:none;min-height:0;flex-direction:row;align-items:center}
+body.dark .proj-card.live{background:#f2ece2;color:#141210}
+.proj-card.live .arr{width:48px;height:48px;flex:none;border-radius:50%;background:#f4f1ec;color:#141210;display:grid;place-items:center;font-size:22px}
+body.dark .proj-card.live .arr{background:#141210;color:#f2ece2}
+body.locked{overflow:hidden}
 </style></head><body><div id="loader"><div><b id="loadNum">000</b><small>LOADING</small></div></div>
 <header><button class="burger" id="menuBtn" aria-label="Menu"><span><i></i><i></i><i></i></span></button><div class="pill">Local time <b id="clock">--:--</b></div></header>
 <button id="cord" aria-label="Pull for dark mode"><svg viewBox="0 0 44 134" aria-hidden="true"><defs>
@@ -319,13 +354,19 @@ header{padding:20px 22px}.burger{order:0}.pill{order:1;padding-right:34px}
 
 <section class="work" id="work"><div class="sticky">
 <div class="head">
-<div><div class="kicker">My work</div><h2>Good things<br>behind doors.</h2></div>
+<div><div class="kicker">My work · Tap a door</div><h2 id="doorHeading">Good things<br>behind doors.</h2></div>
 <div class="swap" id="swap">
 <p class="lead" id="doorLead" style="margin:0"></p>
 <ul class="checks" id="doorChecks"></ul>
 </div></div>
 <div class="doors-viewport"><div class="doors" id="doors"></div></div>
 <div class="indicators" id="indicators"></div>
+<div class="door-panel" id="doorPanel" aria-hidden="true"><div class="inner">
+<button class="back-pill" id="doorBack">←&nbsp; Back to doors</button>
+<div style="margin-top:30px"><span class="plate2" id="panelPlate"></span></div>
+<h3 id="panelName"></h3><p class="desc" id="panelDesc"></p>
+<div class="proj-cards" id="panelCards"></div>
+</div></div>
 </div></section>
 
 <section class="story" id="story"><div class="wrap">
@@ -404,25 +445,55 @@ const projects=[
 {name:'LinkUp',plate:'Private Chat',glyph:'L',cls:'d3',url:'https://sauravhhh.com/LinkUp/',desc:'Peer-to-peer text and voice chat by room code. Nothing saved on a server.',lead:'LinkUp connects two phones directly for private chat, with no account and no storage.',checks:['Room code join','Text & voice','Nothing stored','No signup']},
 {name:'DropLink',plate:'File Sharing',glyph:'D',cls:'d4',url:'https://sauravhhh.com/DropLink/',desc:'AirDrop-like file sharing for Android and web, direct phone to phone.',lead:'DropLink sends photos and files phone to phone, without compression or cables.',checks:['QR join','Accept first','Direct transfer','No server copy']},
 {name:'RailTrack',plate:'Trains',glyph:'R',cls:'d5',url:'https://sauravhhh.com/RailTrack/',desc:'Live train status, stations, routes and PNR in a clean mobile app.',lead:'RailTrack shows live trains, stations and routes in a fast, phone-first design.',checks:['Live status','Station board','Routes','PNR check']}];
-$('#doors').innerHTML=projects.map(p=>
-`<a class="door ${p.cls}" href="${p.url}" target="_blank" rel="noopener"><span class="plate">${p.plate}</span><div class="glyph">${p.glyph}</div><h3>${p.name}</h3><p>${p.desc}</p><div class="open">Open door →</div><span class="knob"></span><span class="key"></span></a>`).join('');
-$('#indicators').innerHTML=projects.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('');
+$('#doors').innerHTML=projects.map((p,i)=>
+`<button type="button" class="door" data-i="${i}" aria-label="Open ${p.name} door"><span class="inside"><span>Welcome to</span><b>${p.name}</b><span>Opening…</span></span><span class="leaf ${p.cls}"><span class="plate">${p.plate}</span><span class="glyph">${p.glyph}</span><h3>${p.name}</h3><p>${p.desc}</p><span class="open">Open door →</span><span class="knob"></span><span class="key"></span></span><span class="hinge h1"></span><span class="hinge h2"></span></button>`).join('');
+$('#indicators').innerHTML='<span id="doorCount">01 / 05</span>'+projects.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('');
 let activeDoor=-1;
 function setDoor(i){if(i===activeDoor)return;activeDoor=i;const p=projects[i],swap=$('#swap');
 swap.classList.add('out');
 setTimeout(()=>{$('#doorLead').textContent=p.lead;
 $('#doorChecks').innerHTML=p.checks.map(c=>`<li>${c}</li>`).join('');
+$('#doorHeading').textContent=p.name+'.';
 swap.classList.remove('out')},180);
+const dc=$('#doorCount');if(dc)dc.textContent=String(i+1).padStart(2,'0')+' / 05';
+$$('#doors .door').forEach((d,n)=>d.classList.toggle('dim',n!==i));
 $$('#indicators i').forEach((d,n)=>d.classList.toggle('on',n===i))}
 setDoor(0);
+/* tap door: swing open on hinge, then in-place panel (no navigation) */
+let openIdx=-1,panelTimer=null;
+function openDoor(i){
+  if(openIdx===i)return;openIdx=i;const p=projects[i];
+  const door=$$('#doors .door')[i];
+  $('#panelPlate').textContent=p.plate;$('#panelName').textContent=p.name;
+  $('#panelDesc').textContent=p.lead;
+  $('#panelCards').innerHTML=p.checks.map((c,n)=>
+    `<div class="proj-card"><small>0${n+1} · ${p.plate}</small><b>${c}</b></div>`).join('')
+    +`<a class="proj-card live" href="${p.url}" target="_blank" rel="noopener"><b>Open ${p.name} live</b><span class="arr">↗</span></a>`;
+  door.classList.add('opening');
+  clearTimeout(panelTimer);
+  panelTimer=setTimeout(()=>{door.classList.add('open');
+    const panel=$('#doorPanel');panel.classList.add('on');panel.setAttribute('aria-hidden','false');
+    panel.scrollTop=0;document.body.classList.add('locked')},780);
+}
+function closeDoor(){
+  if(openIdx<0)return;const door=$$('#doors .door')[openIdx];openIdx=-1;
+  clearTimeout(panelTimer);
+  const panel=$('#doorPanel');panel.classList.remove('on');panel.setAttribute('aria-hidden','true');
+  document.body.classList.remove('locked');
+  setTimeout(()=>{if(door)door.classList.remove('opening','open')},380);
+}
+$$('#doors .door').forEach(d=>d.addEventListener('click',()=>openDoor(+d.dataset.i)));
+$('#doorBack').onclick=closeDoor;
+addEventListener('keydown',e=>{if(e.key==='Escape')closeDoor()});
+
 /* scroll engine: pinned doors, timeline, spy, ring */
 const work=$('#work'),doors=$('#doors'),story=$('#story'),tl=$('#tl'),arts=$$('#tl article');
 const clamp=v=>Math.max(0,Math.min(1,v));
 function onScroll(){
 const vh=innerHeight;
 const wp=clamp(-work.getBoundingClientRect().top/(work.offsetHeight-vh));
-const maxX=Math.max(0,doors.scrollWidth-innerWidth);
-doors.style.transform=`translateX(${-wp*maxX}px)`;
+const step=(doors.children[0]?doors.children[0].offsetWidth:258)+18;
+doors.style.transform=`translateX(${-wp*step*(projects.length-1)}px)`;
 setDoor(Math.round(wp*(projects.length-1)));
 const sr=story.getBoundingClientRect();
 const sp=clamp((vh*.65-sr.top)/Math.max(1,sr.height-vh*.4));
