@@ -4,7 +4,7 @@
 <title>Saurabh — Portfolio</title>
 <meta name="description" content="Saurabh Saha builds apps and websites from Assam: Artho, Assampedia, LinkUp, DropLink and RailTrack.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23161616'/%3E%3Ctext x='50' y='68' font-size='58' font-family='Arial' font-weight='700' fill='%23f4ead8' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
-<style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--bg:#f3e9d5;--ink:#161616;--muted:#6f6450;--card:#fffaf0;--line:#ddcfb2;--accent:#c96f2e;--gold:#b98a2f;--shadow:0 24px 50px #4a34141f}
 body.dark{--bg:#111110;--ink:#f3e9d5;--muted:#aaa08c;--card:#1c1c1a;--line:#35322b;--accent:#e59a4f;--shadow:0 24px 50px #0009}
@@ -140,8 +140,40 @@ footer .btn{border-color:#f3e9d5;color:#f3e9d5}footer .btn.solid{background:#f3e
 .work .sticky{padding-top:78px}.door{flex-basis:272px;min-height:380px}
 .checks li{font-size:9.5px;padding:6px 10px}
 }
+
+/* reference-matched pass: sandstone, espresso, warm gold, Onest */
+:root{--bg:#e8e4e0;--ink:#1a1818;--muted:#6d625d;--card:#f4f1ed;--line:#d8d0c8;--accent:#9a7434;--gold:#d6b26e;--shadow:0 18px 42px #3d2c1c1c}
+body{font-family:Onest,system-ui,sans-serif}
+header{padding:18px 22px}.pill{padding:9px 15px;background:#f4f1edcc}.burger{width:46px;height:46px;background:#f4f1edcc}
+#cord{right:82px}#cord span{display:none}#cord i{width:15px;height:28px;background:linear-gradient(#caa15f,#7c5626)}
+.hero{padding:92px 22px 44px;justify-content:flex-start}
+.arch{width:150px;height:190px;border:5px solid #f7f4f0;border-radius:999px 999px 18px 18px}
+.arch:after{content:"ASSAM, INDIA";letter-spacing:.22em}
+.pad{width:min(360px,90vw);margin-top:22px;padding:30px 20px 17px;border-radius:12px}
+.pad .rings{left:22px;right:22px}.pad .rings i{width:7px;height:12px;border-color:#8d7d6b}
+#role{font-size:32px;font-weight:700}h1{font-size:46px;font-weight:700;margin:22px 0 8px}
+.sub{font-size:16px;line-height:1.55;max-width:350px}.cues{margin-top:18px;font-size:10px}
+.btns{margin-top:20px}.btn{padding:13px 25px;font-weight:600}.btn.solid{background:#1a1818}
+.cardlink{color:#7c5626}
+.kicker{color:#8a6830}h2{font-weight:700}
+.work .sticky{padding-top:82px}.checks li{background:transparent;border-color:#cfc4b8}
+.doors{gap:18px}.door{flex-basis:258px;height:min(460px,54svh);min-height:410px;border-radius:140px 140px 14px 14px;padding:48px 22px 24px;box-shadow:inset 0 0 0 6px #ffffff18,0 22px 42px #0003}
+.door:before{inset:16px;border-radius:126px 126px 10px 10px}
+.door .plate{background:linear-gradient(#e3c37e,#b98f45);font-size:10px;padding:8px 13px}
+.door .glyph{font-size:52px;margin-top:28px;font-weight:700}.door h3{font-size:32px}.door p{font-size:14px}
+.d1{background:linear-gradient(#2b3d55,#17263a)}.d2{background:linear-gradient(#5c4242,#382626)}.d3{background:linear-gradient(#315443,#183127)}.d4{background:linear-gradient(#315f7d,#17384d)}.d5{background:linear-gradient(#9a5a35,#5f331d)}
+.indicators i.on{background:#b98f45}
+#loader{position:fixed;inset:0;z-index:200;background:#e8e4e0;color:#1a1818;display:grid;place-items:center;transition:opacity .45s,visibility .45s}
+#loader.done{opacity:0;visibility:hidden}#loader b{font-size:64px;font-weight:700;letter-spacing:-.04em}
+#loader small{display:block;text-align:center;font:600 10px ui-monospace,monospace;letter-spacing:.28em;color:#8a6830;margin-top:8px}
+@media(min-width:900px){.hero{display:grid;grid-template-columns:1fr 1fr;column-gap:70px;text-align:left;align-content:center;padding:110px max(60px,8vw) 60px}
+.hero .arch{grid-column:2;grid-row:1;width:230px;height:292px;justify-self:center}
+.hero .pad{grid-column:2;grid-row:2}.hero h1{grid-column:1;grid-row:1;align-self:end;font-size:76px;margin:0}
+.hero .sub{grid-column:1;grid-row:2;margin:14px 0 0;font-size:19px}.hero .cues{grid-column:1;grid-row:3;justify-content:flex-start}
+.hero .btns{grid-column:1;grid-row:4;justify-content:flex-start}.hero .cardlink{grid-column:1;grid-row:5;justify-self:start}}
+@media(max-width:560px){.arch{width:142px;height:180px}.hero{padding-top:88px}h1{font-size:43px}.door{flex-basis:250px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-</style></head><body>
+</style></head><body><div id="loader"><div><b id="loadNum">000</b><small>LOADING</small></div></div>
 <header><div class="pill"><span class="dot"></span><span id="clock">Assam · --:--</span></div>
 <button class="burger" id="menuBtn" aria-label="Menu"><span><i></i><i></i><i></i></span></button></header>
 <button id="cord" aria-label="Pull for dark mode"><i></i><span>PULL</span></button>
@@ -164,7 +196,7 @@ footer .btn{border-color:#f3e9d5;color:#f3e9d5}footer .btn.solid{background:#f3e
 <circle cx="150" cy="52" r="24" fill="#fff3cf" opacity=".9"/>
 <path d="M0 150 Q50 105 95 142 T200 132 V250 H0Z" fill="#31503f"/>
 <path d="M0 182 Q60 145 115 176 T200 168 V250 H0Z" fill="#1f382b"/>
-<circle cx="100" cy="104" r="34" fill="#a06a42"/><circle cx="88" cy="102" r="3.2" fill="#241a12"/><circle cx="112" cy="102" r="3.2" fill="#241a12"/><path d="M88 118 Q100 128 112 118" stroke="#5d3a22" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<circle cx="100" cy="104" r="34" fill="#a06a42"/>
 <path d="M66 100 Q68 62 100 62 Q134 62 135 102 Q122 78 100 79 Q78 79 66 100Z" fill="#1c1712"/>
 <path d="M48 250 Q52 176 100 172 Q148 176 152 250Z" fill="#243b57"/>
 <path d="M88 174 L100 196 L112 174 L104 170 H96Z" fill="#f3e9d5"/>
@@ -242,6 +274,8 @@ footer .btn{border-color:#f3e9d5;color:#f3e9d5}footer .btn.solid{background:#f3e
 
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* loading counter */let ln=0;const li=setInterval(()=>{ln=Math.min(100,ln+Math.ceil(Math.random()*9));$('#loadNum').textContent=String(ln).padStart(3,'0');if(ln>=100){clearInterval(li);setTimeout(()=>$('#loader').classList.add('done'),180)}},42);
+
 /* clock */
 function tick(){const t=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
 $('#clock').textContent='Assam · '+t;$('#footClock').textContent='Local time '+t}
