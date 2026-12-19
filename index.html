@@ -194,9 +194,53 @@ body.dark .btn{border-color:#1a1818;color:#1a1818}body.dark .btn.solid{backgroun
 .checks li{background:transparent}
 @media(max-width:560px){.arch{width:142px;height:180px}.hero{padding-top:88px}h1{font-size:43px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* LIGHT exact hero (screenshot) */
+:root{--bg:#ece9e4;--ink:#141210;--muted:#7b756e;--card:#f7f4ef;--line:#d5cfc6;--accent:#141210;--shadow:0 22px 44px #0002}
+body.dark{--bg:#141210;--ink:#f2ece2;--muted:#aaa094;--card:#201d1a;--line:#3a352f;--accent:#f2ece2}
+#loader{background:#ece9e4;color:#141210}body.dark #loader{background:#141210;color:#f2ece2}
+header{padding:20px 22px;align-items:center}
+.burger{width:74px;height:56px;border-radius:18px;background:transparent;border:1.5px solid #cfc8bd;color:#141210;box-shadow:none}
+body.dark .burger{color:#f2ece2;border-color:#4a443c}
+.pill{height:56px;display:flex;align-items:center;border-radius:18px;background:transparent;border:1.5px solid #cfc8bd;padding:0 20px;font:500 17px Onest,sans-serif;letter-spacing:0;text-transform:none;color:#6f6a63;box-shadow:none}
+.pill b{color:#141210;font-weight:600;margin-left:10px}body.dark .pill{color:#aaa094;border-color:#4a443c}body.dark .pill b{color:#f2ece2}
+#cord{right:26px;height:150px;width:44px;z-index:65}
+#cord:before{height:104px;width:3px;background:repeating-linear-gradient(#b7a98f 0 3px,#8d7d63 3px 5px)}
+#cord i{top:102px;width:30px;height:46px;border-radius:50% 50% 50% 50%/38% 38% 62% 62%;background:radial-gradient(circle at 35% 28%,#c98a4b,#7a451c 62%,#4e2a10);box-shadow:0 10px 18px #0004}
+.hero{display:block;text-align:left;max-width:640px;margin:auto;padding:118px 22px 0;min-height:0;background:transparent}
+body.dark .hero{background:transparent}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:500;color:#4d4842;margin:54px 0 26px}
+.eyebrow i{width:11px;height:11px;border-radius:50%;background:#8a847c;display:block}
+body.dark .eyebrow{color:#d8d0c4}
+.hero h1{font-size:clamp(52px,14.5vw,76px);line-height:1.02;font-weight:700;letter-spacing:-.035em;margin:0}
+.hero h1 .grey{display:block;color:#8d8880}
+.pad{width:100%;margin:18px 0 0;background:#fbf9f5;color:#141210;border:0;border-radius:10px;padding:30px 22px 26px;box-shadow:0 18px 34px #0003,8px 10px 0 #141210}
+.pad:before{content:"";position:absolute;left:8px;right:8px;bottom:-9px;height:9px;background:repeating-linear-gradient(#fbf9f5 0 2px,#d8d2c8 2px 3px);border-radius:0 0 8px 8px}
+.pad .rings{top:-16px;left:24px;right:24px}
+.pad .rings i{width:13px;height:30px;border:3px solid #b9b2a6;border-radius:9px;background:transparent}
+.pad small{display:none}
+#role{font-size:clamp(38px,10.5vw,58px);font-weight:800;letter-spacing:-.04em;margin:0;white-space:nowrap}
+#count{position:absolute;right:18px;bottom:12px;font:500 12px Onest,sans-serif;color:#9a948a;letter-spacing:.06em}
+.hero .btns{justify-content:flex-start;gap:16px;margin-top:52px;flex-wrap:nowrap}
+.hero .btn{height:72px;border-radius:999px;display:flex;align-items:center;gap:18px;padding:0 10px 0 34px;font-size:19px;font-weight:600;border:1.5px solid #cfc8bd;color:#141210;background:transparent;white-space:nowrap}
+.hero .btn.solid{background:#141210;color:#fff;border-color:#141210}
+.hero .btn .arr{width:54px;height:54px;border-radius:50%;background:#f4f1ec;color:#141210;display:grid;place-items:center;font-size:24px}
+.hero .btn:not(.solid){padding:0 34px}
+body.dark .hero .btn{color:#f2ece2;border-color:#4a443c}body.dark .hero .btn.solid{background:#f2ece2;color:#141210}
+.portrait{margin:34px -22px 0;line-height:0}
+.portrait svg{width:100%;height:auto;display:block}
+.hero .cues{justify-content:space-between;margin:0;padding:18px 2px;font-size:11px}
+.cardlink{margin:0 0 22px;color:#141210}body.dark .cardlink{color:#f2ece2}
+@media(max-width:430px){.pill{font-size:15px;padding:0 14px}.burger{width:64px}.hero .btn{height:64px;font-size:17px;padding-left:26px}.hero .btn .arr{width:48px;height:48px}.hero .btn:not(.solid){padding:0 24px}}
+@media(min-width:900px){.hero{display:block;padding-top:130px}.hero h1{font-size:76px}}
+
+header{padding:20px 22px}.burger{order:0}.pill{order:1;padding-right:34px}
+#cord{right:14px}
+.hero h1{font-size:clamp(44px,12.2vw,64px);white-space:nowrap}
+.hero h1 .grey{white-space:normal}
+@media(max-width:430px){.pill{padding-right:30px}}
 </style></head><body><div id="loader"><div><b id="loadNum">000</b><small>LOADING</small></div></div>
-<header><div class="pill"><span class="dot"></span><span id="clock">Assam · --:--</span></div>
-<button class="burger" id="menuBtn" aria-label="Menu"><span><i></i><i></i><i></i></span></button></header>
+<header><button class="burger" id="menuBtn" aria-label="Menu"><span><i></i><i></i><i></i></span></button><div class="pill">Local time <b id="clock">--:--</b></div></header>
 <button id="cord" aria-label="Pull for dark mode"><i></i><span>PULL</span></button>
 
 <nav class="overlay" id="menu"><button class="close" data-close aria-label="Close">✕</button>
@@ -210,26 +254,13 @@ body.dark .btn{border-color:#1a1818;color:#1a1818}body.dark .btn.solid{backgroun
 
 <main>
 <section class="hero" id="home">
-<div class="arch" aria-label="Illustrated portrait of Saurabh">
-<svg viewBox="0 0 200 250" role="img" aria-hidden="true">
-<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7d9a8"/><stop offset=".55" stop-color="#e8a56b"/><stop offset="1" stop-color="#b65c2e"/></linearGradient></defs>
-<rect width="200" height="250" fill="url(#sky)"/>
-<circle cx="150" cy="52" r="24" fill="#fff3cf" opacity=".9"/>
-<path d="M0 150 Q50 105 95 142 T200 132 V250 H0Z" fill="#31503f"/>
-<path d="M0 182 Q60 145 115 176 T200 168 V250 H0Z" fill="#1f382b"/>
-<circle cx="100" cy="104" r="34" fill="#a06a42"/>
-<path d="M66 100 Q68 62 100 62 Q134 62 135 102 Q122 78 100 79 Q78 79 66 100Z" fill="#1c1712"/>
-<path d="M48 250 Q52 176 100 172 Q148 176 152 250Z" fill="#243b57"/>
-<path d="M88 174 L100 196 L112 174 L104 170 H96Z" fill="#f3e9d5"/>
-</svg></div>
-
-<div class="pad" id="pad" title="Tap to flip"><div class="rings"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<div class="sheet"><small>I am a</small><div id="role">App Builder</div><div id="count">01 / 05</div></div></div>
-
-<h1>Hi, I’m Saurabh.</h1>
-<p class="sub">I build simple, useful apps and websites from Assam. Small tools, made for real people, on real phones.</p>
-<div class="cues"><span class="live"></span><span>Available for work</span><span>·</span><span>Scroll to explore ↓</span></div>
-<div class="btns"><a class="btn solid" href="mailto:saurabh@myagent.mx">Hire me</a><a class="btn" href="#work">See my work</a></div>
+<div class="eyebrow"><i></i>Independent Builder</div>
+<h1>Hi, I'm Saurabh.<span class="grey">I am a</span></h1>
+<div class="pad" id="pad" title="Tap to flip"><div class="rings"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="sheet"><div id="role">App Developer</div><div id="count">02 / 05</div></div></div>
+<div class="btns"><a class="btn solid" href="mailto:saurabh@myagent.mx">Hire me <span class="arr">→</span></a><a class="btn" href="#work">See my work</a></div>
+<div class="portrait" aria-label="Illustrated portrait of Saurabh"><svg viewBox="0 0 640 560" role="img" aria-hidden="true"><rect width="640" height="560" fill="#e9e5de"/><path d="M60 560 Q84 428 236 396 L320 478 L404 396 Q556 428 580 560Z" fill="#33302c"/><path d="M236 396 L320 560 L404 396 L356 380 L320 434 L284 380Z" fill="#f4f1ec"/><path d="M306 424 L320 408 L334 424 L328 522 L320 546 L312 522Z" fill="#4a453f"/><ellipse cx="320" cy="262" rx="112" ry="132" fill="#b9b2a8"/><ellipse cx="206" cy="276" rx="17" ry="29" fill="#a79e92"/><ellipse cx="434" cy="276" rx="17" ry="29" fill="#a79e92"/><circle cx="215" cy="190" r="42" fill="#24211e"/><circle cx="245" cy="140" r="48" fill="#24211e"/><circle cx="300" cy="112" r="52" fill="#24211e"/><circle cx="360" cy="112" r="52" fill="#24211e"/><circle cx="410" cy="145" r="48" fill="#24211e"/><circle cx="432" cy="195" r="42" fill="#24211e"/><circle cx="205" cy="240" r="34" fill="#24211e"/><circle cx="442" cy="240" r="34" fill="#24211e"/><circle cx="270" cy="120" r="44" fill="#24211e"/><circle cx="380" cy="120" r="44" fill="#24211e"/><circle cx="274" cy="264" r="8" fill="#24211e"/><circle cx="366" cy="264" r="8" fill="#24211e"/><path d="M250 236 Q274 226 298 236 M342 236 Q366 226 390 236" stroke="#4a453f" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M320 272 Q309 306 327 314" stroke="#8d857a" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M282 348 Q320 370 358 348" stroke="#6d665d" stroke-width="7" fill="none" stroke-linecap="round"/></svg></div>
+<div class="cues"><span>● Available for work</span><span>Scroll to explore</span></div>
 <button class="cardlink" id="cardBtn">My ability card</button>
 </section>
 
@@ -298,14 +329,14 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 /* loading counter */let ln=0;const li=setInterval(()=>{ln=Math.min(100,ln+Math.ceil(Math.random()*9));$('#loadNum').textContent=String(ln).padStart(3,'0');if(ln>=100){clearInterval(li);setTimeout(()=>$('#loader').classList.add('done'),180)}},42);
 
 /* clock */
-function tick(){const t=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
-$('#clock').textContent='Assam · '+t;$('#footClock').textContent='Local time '+t}
+function tick(){const d=new Date(),h=d.getHours()%12||12,t=h+':'+String(d.getMinutes()).padStart(2,'0')+(d.getHours()>=12?'pm':'am');
+$('#clock').textContent=t;$('#footClock').textContent='Local time '+t}
 tick();setInterval(tick,20000);
 /* pull cord dark mode */
 $('#cord').onclick=()=>{const c=$('#cord');c.classList.add('pulled');
 setTimeout(()=>{document.body.classList.toggle('dark');c.classList.remove('pulled')},240)};
 /* notepad flip */
-const roles=['App Builder','Web Developer','UI Designer','Assam Creator','Problem Solver'];let ri=0,flipping=false;
+const roles=['Web Developer','App Developer','UI Designer','App Builder','Problem Solver'];let ri=1,flipping=false;
 function flipRole(){if(flipping)return;flipping=true;const p=$('#pad');p.classList.add('flip');
 setTimeout(()=>{ri=(ri+1)%roles.length;$('#role').textContent=roles[ri];
 $('#count').textContent=String(ri+1).padStart(2,'0')+' / 05';p.classList.remove('flip');flipping=false},500)}
