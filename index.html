@@ -1,329 +1,164 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Saurabh Saha — Full Stack Developer</title>
-<meta name="description" content="Saurabh Saha is a full stack developer and digital marketing expert based in Assam, India. 60+ web tools built and shipped.">
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Saurabh — Portfolio</title>
+<meta name="description" content="Saurabh Saha builds apps and websites from Assam: Artho, Assampedia, LinkUp, DropLink and RailTrack.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23161616'/%3E%3Ctext x='50' y='68' font-size='58' font-family='Arial' font-weight='700' fill='%23f4ead8' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
 <style>
-  :root {
-    --bg: #ffffff;
-    --bg-soft: #f8fafc;
-    --ink: #0f172a;
-    --ink-soft: #475569;
-    --ink-faint: #94a3b8;
-    --accent: #2563eb;
-    --accent-dark: #1d4ed8;
-    --line: #e2e8f0;
-    --card: #ffffff;
-    --radius: 14px;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-    background: var(--bg);
-    color: var(--ink);
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-  }
-  a { color: inherit; text-decoration: none; }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#f4ead8;--ink:#161616;--muted:#6b6252;--card:#fffaf0;--line:#ddd0b8;--accent:#c96f2e;--gold:#b98a2f}
+body.dark{--bg:#121212;--ink:#f4ead8;--muted:#a99f8a;--card:#1d1d1d;--line:#333;--accent:#e59a4f}
+html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;transition:background .5s,color .5s;overflow-x:hidden}
+a{color:inherit}.wrap{max-width:1100px;margin:auto;padding:0 20px}
+header{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:16px 20px;pointer-events:none}
+header>*{pointer-events:auto}.pill{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 14px;font:600 11px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}
+.burger{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+/* pull cord */
+#cord{position:fixed;top:0;right:84px;z-index:60;width:34px;height:118px;background:none;border:0;cursor:pointer;padding:0;transition:transform .25s}
+#cord:before{content:"";position:absolute;left:50%;top:0;width:2px;height:88px;background:repeating-linear-gradient(var(--muted) 0 4px,transparent 4px 7px)}
+#cord i{position:absolute;left:50%;top:86px;transform:translateX(-50%);width:18px;height:30px;border-radius:6px 6px 12px 12px;background:linear-gradient(#d9a45b,#8a5a24);box-shadow:0 4px 10px #0003;display:block}
+#cord:active,#cord.pulled{transform:translateY(22px)}
+#cord span{position:absolute;top:122px;left:50%;transform:translateX(-50%);font:600 9px ui-monospace,monospace;letter-spacing:.14em;color:var(--muted);white-space:nowrap}
+section{padding:110px 0 70px;scroll-margin-top:70px}.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:120px}
+.arch{width:190px;height:240px;border-radius:999px 999px 24px 24px;background:linear-gradient(160deg,#2e4a3f,#c96f2e);display:grid;place-items:center;color:#f4ead8;font-size:96px;font-weight:800;border:6px solid var(--card);box-shadow:0 24px 50px #0003;position:relative;overflow:hidden}
+.arch:after{content:"ASSAM · INDIA";position:absolute;bottom:16px;font:700 10px ui-monospace,monospace;letter-spacing:.25em}
+h1{font-size:clamp(42px,9vw,84px);line-height:.98;margin:30px 0 8px;letter-spacing:-.03em}
+.sub{color:var(--muted);max-width:560px;line-height:1.6;margin:8px auto}
+/* notepad */
+.pad{width:min(430px,92vw);margin:30px auto 6px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px #0002;perspective:900px;position:relative;padding:34px 22px 22px}
+.pad:before{content:"● ● ● ● ● ● ● ●";position:absolute;top:8px;left:0;right:0;color:var(--muted);letter-spacing:14px;font-size:11px}
+.pad .page{transform-origin:top center;transition:transform .45s ease,opacity .45s}
+.pad.flip .page{transform:rotateX(-72deg);opacity:.15}
+.pad small{font:700 10px ui-monospace,monospace;letter-spacing:.22em;color:var(--accent);text-transform:uppercase}
+#role{font-size:clamp(27px,6vw,38px);font-weight:800;margin:8px 0 4px;min-height:1.2em}
+#count{font:600 11px ui-monospace,monospace;color:var(--muted)}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.btn{border-radius:999px;padding:14px 24px;font-weight:700;text-decoration:none;border:1px solid var(--ink);cursor:pointer;background:transparent;color:var(--ink);font-size:15px}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.kicker{font:700 11px ui-monospace,monospace;letter-spacing:.25em;text-transform:uppercase;color:var(--accent)}
+h2{font-size:clamp(34px,7vw,58px);line-height:1.02;margin:12px 0;letter-spacing:-.025em}
+.lead{color:var(--muted);line-height:1.65;max-width:620px}
+/* doors */
+.doors{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px 20px 18px;margin:0 -20px;scrollbar-width:none}
+.doors::-webkit-scrollbar{display:none}
+.door{scroll-snap-align:center;flex:0 0 min(300px,78vw);height:470px;border-radius:170px 170px 18px 18px;position:relative;color:#fff;text-decoration:none;padding:64px 26px 28px;display:flex;flex-direction:column;box-shadow:inset 0 0 0 8px #ffffff22,0 24px 44px #0003;transition:transform .3s}
+.door:hover{transform:translateY(-8px)}
+.door:before{content:"";position:absolute;inset:22px;border:2px solid #ffffff33;border-radius:150px 150px 12px 12px;pointer-events:none}
+.door .plate{align-self:center;background:linear-gradient(#e8c877,#b98a2f);color:#3a2a08;font:800 11px ui-monospace,monospace;letter-spacing:.18em;padding:8px 14px;border-radius:6px;text-transform:uppercase}
+.door h3{font-size:38px;margin:auto 0 8px;text-align:center}
+.door p{text-align:center;line-height:1.55;color:#ffffffd9;margin:0 6px}
+.door .open{text-align:center;margin-top:20px;font-weight:800}
+.door .knob{position:absolute;right:34px;top:54%;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe9a8,#b98a2f);box-shadow:0 3px 8px #0006}
+.d1{background:linear-gradient(#274156,#16283a)}.d2{background:linear-gradient(#5b2a4a,#35182c)}.d3{background:linear-gradient(#24503d,#143327)}.d4{background:linear-gradient(#1c5f8a,#0f3a56)}.d5{background:linear-gradient(#9a4a22,#63300f)}
+.dots{text-align:center;color:var(--muted);letter-spacing:8px;font-size:12px}
+/* timeline */
+.tl{margin-top:44px;border-left:2px solid var(--line);padding-left:28px;display:grid;gap:36px}
+.tl article{position:relative;opacity:.92}.tl article:before{content:"";position:absolute;left:-37px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--accent);border:4px solid var(--bg)}
+.tl time{font:700 11px ui-monospace,monospace;letter-spacing:.18em;color:var(--accent)}
+.tl h3{font-size:26px;margin:7px 0 5px}.tl p{color:var(--muted);line-height:1.6;margin:0;max-width:620px}
+/* ability */
+.ability{display:grid;grid-template-columns:1fr;gap:26px;align-items:center}
+@media(min-width:760px){.ability{grid-template-columns:1.1fr .9fr}}
+.mini-card{aspect-ratio:.72;max-width:340px;width:100%;margin:auto;border-radius:22px;padding:24px;color:#2a1d05;background:linear-gradient(135deg,#f6d98a,#fff3c4 35%,#d9a83f 60%,#f9e7a8);box-shadow:0 30px 60px #0004;transform:rotate(-3deg);position:relative;overflow:hidden}
+.mini-card:after{content:"";position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 40%,#ffffff88 50%,transparent 60%);transform:rotate(12deg)}
+.mini-card h3{font-size:34px;margin:8px 0}.mini-card li{margin:12px 0;font-weight:650}
+/* footer */
+footer{background:#161616;color:#f4ead8;border-radius:34px 34px 0 0;padding:76px 0 36px;margin-top:50px}
+footer h2{font-size:clamp(38px,8vw,72px)}footer .btn{border-color:#f4ead8;color:#f4ead8}footer .btn.solid{background:#f4ead8;color:#161616}
+.cols{display:flex;gap:44px;flex-wrap:wrap;margin-top:54px;color:#cfc4ab;line-height:2}.cols b{color:#fff;font:700 11px ui-monospace,monospace;letter-spacing:.2em}.cols a{display:block;text-decoration:none}
+/* menu + modal */
+.overlay{position:fixed;inset:0;z-index:80;background:#111;color:#f4ead8;display:none;padding:90px 28px}
+.overlay.on{display:block}.overlay a{display:block;font-size:clamp(30px,7vw,52px);font-weight:800;text-decoration:none;margin:18px 0}.overlay a span{font:600 12px ui-monospace,monospace;color:#c96f2e;margin-right:16px}
+.close{position:absolute;top:20px;right:22px;width:48px;height:48px;border-radius:50%;border:1px solid #555;background:none;color:#fff;font-size:20px;cursor:pointer}
+.modal{position:fixed;inset:0;z-index:90;background:#000a;display:none;place-items:center;padding:20px}.modal.on{display:grid}
+.big-card{width:min(350px,92vw);aspect-ratio:.72;border-radius:24px;padding:26px;color:#2a1d05;background:linear-gradient(135deg,#f6d98a,#fff3c4 35%,#d9a83f 60%,#f9e7a8);box-shadow:0 30px 80px #0008;transition:transform .15s;position:relative;overflow:hidden}
+.big-card h3{font-size:38px;margin:10px 0}.bar{height:8px;background:#0002;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#7a5510}
+.skill{margin:16px 0}.skill div{display:flex;justify-content:space-between;font-weight:700;margin-bottom:6px}
+.reveal{opacity:0;transform:translateY(26px);transition:.7s}.reveal.in{opacity:1;transform:none}
+@media(max-width:560px){#cord{right:78px}.arch{width:160px;height:205px;font-size:82px}section{padding:84px 0 54px}}
+</style></head><body>
+<header><div class="pill" id="clock">Assam · --:--</div><button class="burger" id="menuBtn" aria-label="Menu">☰</button></header>
+<button id="cord" aria-label="Pull for dark mode"><i></i><span>PULL</span></button>
 
-  /* Nav */
-  nav {
-    position: sticky; top: 0; z-index: 50;
-    background: rgba(255,255,255,0.85);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--line);
-  }
-  .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-  .brand { font-weight: 700; font-size: 1.1rem; letter-spacing: -0.02em; }
-  .brand span { color: var(--accent); }
-  .nav-links { display: flex; gap: 28px; font-size: 0.95rem; color: var(--ink-soft); }
-  .nav-links a:hover { color: var(--ink); }
-  .nav-cta {
-    font-size: 0.9rem; font-weight: 600; color: #fff !important;
-    background: var(--ink); padding: 9px 18px; border-radius: 999px;
-  }
-  .nav-cta:hover { background: #1e293b; }
+<div class="overlay" id="menu"><button class="close" data-close="menu">✕</button>
+<a href="#home"><span>01</span>Home</a><a href="#work"><span>02</span>My Work</a><a href="#story"><span>03</span>My Story</a><a href="#ability"><span>04</span>Ability Card</a><a href="#contact"><span>05</span>Contact</a></div>
 
-  /* Hero */
-  .hero { padding: 110px 0 90px; }
-  .hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 48px; align-items: center; }
-  .eyebrow {
-    display: inline-flex; align-items: center; gap: 8px;
-    font-size: 0.82rem; font-weight: 600; color: #15803d;
-    background: #f0fdf4; border: 1px solid #bbf7d0;
-    padding: 6px 14px; border-radius: 999px; margin-bottom: 22px;
-  }
-  .eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; }
-  h1 { font-size: 3.4rem; line-height: 1.08; letter-spacing: -0.03em; margin-bottom: 18px; }
-  h1 .hl { color: var(--accent); }
-  .hero-sub { font-size: 1.18rem; color: var(--ink-soft); max-width: 520px; margin-bottom: 34px; }
-  .btn-row { display: flex; gap: 14px; flex-wrap: wrap; }
-  .btn {
-    display: inline-flex; align-items: center; gap: 8px;
-    font-weight: 600; font-size: 0.98rem;
-    padding: 13px 26px; border-radius: 10px;
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
-  }
-  .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 8px 20px rgba(37,99,235,0.25); }
-  .btn-primary:hover { background: var(--accent-dark); transform: translateY(-2px); }
-  .btn-ghost { border: 1px solid var(--line); color: var(--ink); background: #fff; }
-  .btn-ghost:hover { border-color: var(--ink-faint); transform: translateY(-2px); }
-  .hero-card {
-    background: var(--ink); color: #e2e8f0; border-radius: 18px;
-    padding: 30px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.88rem; line-height: 1.9;
-    box-shadow: 0 24px 60px rgba(15,23,42,0.25);
-  }
-  .hero-card .k { color: #93c5fd; } .hero-card .s { color: #86efac; } .hero-card .c { color: #64748b; }
-
-  /* Sections */
-  section { padding: 84px 0; }
-  section.alt { background: var(--bg-soft); }
-  .sec-label {
-    font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em;
-    text-transform: uppercase; color: var(--accent); margin-bottom: 12px;
-  }
-  h2 { font-size: 2.1rem; letter-spacing: -0.02em; margin-bottom: 14px; }
-  .sec-desc { color: var(--ink-soft); max-width: 640px; margin-bottom: 44px; font-size: 1.05rem; }
-
-  /* About */
-  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
-  .about-grid p { color: var(--ink-soft); margin-bottom: 16px; }
-  .fact-list { list-style: none; }
-  .fact-list li {
-    display: flex; gap: 12px; padding: 14px 0;
-    border-bottom: 1px solid var(--line); font-size: 0.97rem;
-  }
-  .fact-list li:last-child { border-bottom: none; }
-  .fact-list strong { min-width: 130px; color: var(--ink); font-weight: 600; }
-  .fact-list span { color: var(--ink-soft); }
-
-  /* Skills */
-  .skill-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
-  .skill-card {
-    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
-    padding: 26px 22px; transition: transform 0.15s ease, box-shadow 0.15s ease;
-  }
-  .skill-card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(15,23,42,0.08); }
-  .skill-card h3 { font-size: 1.02rem; margin-bottom: 14px; }
-  .skill-card .icon {
-    width: 42px; height: 42px; border-radius: 12px; margin-bottom: 16px;
-    display: flex; align-items: center; justify-content: center;
-    font-weight: 700; color: #fff; font-size: 1.05rem;
-  }
-  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
-  .tag {
-    font-size: 0.82rem; font-weight: 500; color: var(--ink-soft);
-    background: var(--bg-soft); border: 1px solid var(--line);
-    padding: 5px 12px; border-radius: 999px;
-  }
-
-  /* Projects */
-  .proj-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .proj-card {
-    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
-    padding: 28px 24px; display: flex; flex-direction: column;
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
-  }
-  .proj-card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(15,23,42,0.08); }
-  .proj-card h3 { font-size: 1.15rem; margin-bottom: 8px; }
-  .proj-card p { font-size: 0.93rem; color: var(--ink-soft); margin-bottom: 18px; flex: 1; }
-  .proj-link { font-weight: 600; font-size: 0.92rem; color: var(--accent); }
-  .proj-link:hover { color: var(--accent-dark); }
-  .proj-link::after { content: " \2197"; }
-  .more-strip {
-    margin-top: 26px; text-align: center;
-    border: 1px dashed var(--line); border-radius: var(--radius);
-    padding: 26px; color: var(--ink-soft); font-size: 0.98rem; background: #fff;
-  }
-  .more-strip a { color: var(--accent); font-weight: 600; }
-
-  /* Contact */
-  .contact-box {
-    background: var(--ink); color: #e2e8f0; border-radius: 20px;
-    padding: 64px 48px; text-align: center;
-  }
-  .contact-box h2 { color: #fff; }
-  .contact-box p { color: #94a3b8; max-width: 520px; margin: 0 auto 32px; }
-  .contact-box .btn-ghost { background: transparent; border-color: #334155; color: #fff; }
-  .contact-box .btn-ghost:hover { border-color: #64748b; }
-
-  footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--ink-faint); font-size: 0.88rem; }
-  .foot-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-
-  @media (max-width: 860px) {
-    h1 { font-size: 2.4rem; }
-    .hero { padding: 70px 0 60px; }
-    .hero-grid, .about-grid { grid-template-columns: 1fr; }
-    .skill-grid { grid-template-columns: repeat(2, 1fr); }
-    .proj-grid { grid-template-columns: 1fr; }
-    .nav-links { display: none; }
-    .contact-box { padding: 44px 24px; }
-    section { padding: 60px 0; }
-  }
-</style>
-</head>
-<body>
-
-<nav>
-  <div class="wrap nav-inner">
-    <a href="#" class="brand">saurabh<span>.</span></a>
-    <div class="nav-links">
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
-    </div>
-    <a href="#contact" class="nav-cta">Hire Me</a>
-  </div>
-</nav>
-
-<header class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <div class="eyebrow"><span class="dot"></span> Available for work</div>
-      <h1>Hi, I'm Saurabh Saha.<br><span class="hl">I build things for the web.</span></h1>
-      <p class="hero-sub">Full stack developer and digital marketing expert based in Assam, India. I turn ideas into fast, clean, working products — 60+ shipped and counting.</p>
-      <div class="btn-row">
-        <a href="#projects" class="btn btn-primary">View My Work</a>
-        <a href="https://github.com/sauravhhh" target="_blank" rel="noopener" class="btn btn-ghost">GitHub Profile</a>
-      </div>
-    </div>
-    <div class="hero-card">
-      <div class="c">// about.js</div>
-      <div><span class="k">const</span> saurabh = {</div>
-      <div>&nbsp;&nbsp;name: <span class="s">"Saurabh Saha"</span>,</div>
-      <div>&nbsp;&nbsp;role: <span class="s">"Full Stack Developer"</span>,</div>
-      <div>&nbsp;&nbsp;base: <span class="s">"Assam, India"</span>,</div>
-      <div>&nbsp;&nbsp;education: [<span class="s">"B.Com"</span>, <span class="s">"PGDCA"</span>],</div>
-      <div>&nbsp;&nbsp;shipsFast: <span class="k">true</span>,</div>
-      <div>&nbsp;&nbsp;openToWork: <span class="k">true</span></div>
-      <div>};</div>
-    </div>
-  </div>
-</header>
-
-<section id="about" class="alt">
-  <div class="wrap">
-    <div class="sec-label">About</div>
-    <h2>Developer, marketer, shipper.</h2>
-    <p class="sec-desc">I care about products that work in the real world — fast to load, simple to use, and built to solve an actual problem.</p>
-    <div class="about-grid">
-      <div>
-        <p>I'm Saurabh Saha, a 25-year-old developer from Assam, India, with a B.Com degree and a PGDCA. I work across the full stack — from interface design to deployment — and pair that with digital marketing so the things I build actually reach people.</p>
-        <p>My approach is simple: start with the problem, ship the smallest thing that solves it, then iterate. That is how a personal toolkit of small utilities grew into 60+ public web apps, used by real people every day.</p>
-        <p>Alongside development, I run a small merch storefront and create content around the tools I build.</p>
-      </div>
-      <ul class="fact-list">
-        <li><strong>Location</strong><span>Assam, India</span></li>
-        <li><strong>Education</strong><span>B.Com, PGDCA</span></li>
-        <li><strong>Experience</strong><span>Full stack web development, UI/UX, digital marketing</span></li>
-        <li><strong>Languages</strong><span>English, Assamese, Hindi, Bengali (fluent) · Nepali (basic)</span></li>
-        <li><strong>Currently</strong><span>Open to freelance and full-time opportunities</span></li>
-      </ul>
-    </div>
-  </div>
+<main>
+<section class="hero wrap" id="home">
+<div class="arch">S</div>
+<h1>Hi, I’m Saurabh.</h1>
+<p class="sub">I build simple, useful apps and websites from Assam. Small tools, made for real people, on real phones.</p>
+<div class="pad" id="pad"><div class="page"><small>I am a</small><div id="role">App Builder</div><div id="count">01 / 05</div></div></div>
+<div class="btns"><a class="btn solid" href="#work">See my work</a><button class="btn" id="cardBtn">My ability card</button></div>
+<p class="sub" style="margin-top:28px">● Available for work &nbsp;·&nbsp; Scroll to explore ↓</p>
 </section>
 
-<section id="skills">
-  <div class="wrap">
-    <div class="sec-label">Skills</div>
-    <h2>What I work with.</h2>
-    <p class="sec-desc">A practical toolkit built from shipping real projects, not tutorials.</p>
-    <div class="skill-grid">
-      <div class="skill-card">
-        <div class="icon" style="background:#2563eb">FE</div>
-        <h3>Frontend Development</h3>
-        <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Responsive Design</span></div>
-      </div>
-      <div class="skill-card">
-        <div class="icon" style="background:#7c3aed">UX</div>
-        <h3>Design &amp; Creative</h3>
-        <div class="tags"><span class="tag">UI/UX</span><span class="tag">Photoshop</span><span class="tag">Wireframing</span></div>
-      </div>
-      <div class="skill-card">
-        <div class="icon" style="background:#059669">MK</div>
-        <h3>Digital Marketing</h3>
-        <div class="tags"><span class="tag">SEO / SEM</span><span class="tag">Instagram Marketing</span><span class="tag">Content Strategy</span></div>
-      </div>
-      <div class="skill-card">
-        <div class="icon" style="background:#d97706">BA</div>
-        <h3>Business &amp; Analytics</h3>
-        <div class="tags"><span class="tag">Tally ERP</span><span class="tag">MS Excel</span><span class="tag">MS Word</span></div>
-      </div>
-    </div>
-  </div>
+<section class="wrap reveal" id="work">
+<div class="kicker">My work</div><h2>Every app<br>behind a door.</h2>
+<p class="lead">Swipe sideways. Tap a door to open the live app. Each one is built, published and usable today.</p>
+<div class="doors" id="doors">
+<a class="door d1" href="https://arthoo.vercel.app/" target="_blank" rel="noopener"><span class="plate">Dictionary</span><h3>Artho</h3><p>Assamese dictionary app with word of the day and offline-friendly search.</p><div class="open">Open door →</div><span class="knob"></span></a>
+<a class="door d2" href="https://assampedia.com/" target="_blank" rel="noopener"><span class="plate">Encyclopedia</span><h3>Assampedia</h3><p>1,100+ articles on Assam: places, people, history, rivers and culture.</p><div class="open">Open door →</div><span class="knob"></span></a>
+<a class="door d3" href="https://sauravhhh.com/LinkUp/" target="_blank" rel="noopener"><span class="plate">Private Chat</span><h3>LinkUp</h3><p>Peer-to-peer text and voice chat by room code. Nothing saved on a server.</p><div class="open">Open door →</div><span class="knob"></span></a>
+<a class="door d4" href="https://sauravhhh.com/DropLink/" target="_blank" rel="noopener"><span class="plate">File Sharing</span><h3>DropLink</h3><p>AirDrop-like file sharing for Android and web, direct phone to phone.</p><div class="open">Open door →</div><span class="knob"></span></a>
+<a class="door d5" href="https://sauravhhh.com/RailTrack/" target="_blank" rel="noopener"><span class="plate">Trains</span><h3>RailTrack</h3><p>Live train status, stations, routes and PNR in a clean mobile app.</p><div class="open">Open door →</div><span class="knob"></span></a>
+</div><div class="dots" id="dots">● ○ ○ ○ ○</div>
 </section>
 
-<section id="projects" class="alt">
-  <div class="wrap">
-    <div class="sec-label">Projects</div>
-    <h2>Selected work.</h2>
-    <p class="sec-desc">A few of the tools I've designed, built, and deployed. All live, all used.</p>
-    <div class="proj-grid">
-      <div class="proj-card">
-        <h3>Artho</h3>
-        <p>Assamese–English dictionary with instant live lookup, dark mode, and a clean mobile-first interface.</p>
-        <a class="proj-link" href="https://arthoo.vercel.app" target="_blank" rel="noopener">Open live</a>
-      </div>
-      <div class="proj-card">
-        <h3>TypeSpeed</h3>
-        <p>Typing speed test with 30s / 60s / 2-min modes, live WPM and accuracy tracking, and personal bests.</p>
-        <a class="proj-link" href="https://sauravhhh.github.io/TypeSpeed/" target="_blank" rel="noopener">Open live</a>
-      </div>
-      <div class="proj-card">
-        <h3>SpinWheel</h3>
-        <p>Fun decision wheel with editable options, presets, sounds, confetti, and a minimalist monochrome design.</p>
-        <a class="proj-link" href="https://sauravhhh.github.io/SpinWheel/" target="_blank" rel="noopener">Open live</a>
-      </div>
-      <div class="proj-card">
-        <h3>FitScore</h3>
-        <p>Compact health calculator — BMI, BMR, and daily calorie needs in one fast, mobile-friendly page.</p>
-        <a class="proj-link" href="https://sauravhhh.github.io/FitScore/" target="_blank" rel="noopener">Open live</a>
-      </div>
-      <div class="proj-card">
-        <h3>EarthQ</h3>
-        <p>Live earthquake tracker on USGS data — map view, magnitude filters, and IST timestamps.</p>
-        <a class="proj-link" href="https://earthqck.vercel.app" target="_blank" rel="noopener">Open live</a>
-      </div>
-      <div class="proj-card">
-        <h3>Merch Store</h3>
-        <p>Print-on-demand storefront with original typography designs, including the Mon Jay Bengali tee.</p>
-        <a class="proj-link" href="https://sauravhhh.printify.me" target="_blank" rel="noopener">Visit store</a>
-      </div>
-    </div>
-    <div class="more-strip">
-      Plus 50+ more utilities, calculators, and experiments — all open source on
-      <a href="https://github.com/sauravhhh" target="_blank" rel="noopener">GitHub</a>.
-    </div>
-  </div>
+<section class="wrap reveal" id="story">
+<div class="kicker">My story</div><h2>Let’s go<br>back in time.</h2>
+<div class="tl">
+<article><time>2026 — NOW</time><h3>Building apps, every week</h3><p>Working at AB Enterprise in Guwahati, and shipping apps like DropLink and RailTrack on the side.</p></article>
+<article><time>2024 — 2026</time><h3>M.Com, IGNOU</h3><p>Master’s in Commerce, along with a PGDCA in computer applications.</p></article>
+<article><time>2023 — 2024</time><h3>Accounts and data work</h3><p>Data entry at Jamunamukh, then accountant at Aditya Agro. Numbers first, then code.</p></article>
+<article><time>2019 — 2022</time><h3>B.Com, Gauhati University</h3><p>Commerce graduate from Assam. The base for everything after.</p></article>
+</div>
 </section>
 
-<section id="contact">
-  <div class="wrap">
-    <div class="contact-box">
-      <div class="sec-label" style="color:#93c5fd">Contact</div>
-      <h2>Let's build something.</h2>
-      <p>Have a project in mind, a role to fill, or just want to say hello? My inbox is open — I usually reply within a day.</p>
-      <div class="btn-row" style="justify-content:center">
-        <a href="https://github.com/sauravhhh" target="_blank" rel="noopener" class="btn btn-primary">GitHub</a>
-        <a href="https://sauravhhh.printify.me" target="_blank" rel="noopener" class="btn btn-ghost">Merch Store</a>
-      </div>
-    </div>
-  </div>
-</section>
+<section class="wrap reveal" id="ability"><div class="ability">
+<div><div class="kicker">Ability card</div><h2>One card.<br>All skills.</h2><p class="lead">Tap the card to see it big. Move your finger or mouse over it, it tilts like a real holographic card.</p><div class="btns" style="justify-content:flex-start"><button class="btn solid" id="cardBtn2">Open ability card</button></div></div>
+<div class="mini-card" id="miniCard"><small>SAURABH SAHA · ASSAM</small><h3>Builder</h3><ul><li>Apps that ship</li><li>Clean mobile UI</li><li>Assam-first content</li><li>Fast, light websites</li></ul></div>
+</div></section>
+</main>
 
-<footer>
-  <div class="wrap foot-inner">
-    <div>&copy; 2026 Saurabh Saha. Built with care in Assam, India.</div>
-    <div><a href="https://github.com/sauravhhh" target="_blank" rel="noopener">GitHub</a></div>
-  </div>
-</footer>
+<footer id="contact"><div class="wrap">
+<div class="kicker">Contact</div><h2>Need something built?<br>Let’s make it happen.</h2>
+<div class="btns" style="justify-content:flex-start"><a class="btn solid" href="mailto:saurabh@myagent.mx">Email me</a><a class="btn" href="https://www.instagram.com/channel/AbZZDcuFR-WkFD6F/" target="_blank" rel="noopener">Follow my channel</a></div>
+<div class="cols"><div><b>WORK</b><a href="https://arthoo.vercel.app/">Artho</a><a href="https://assampedia.com/">Assampedia</a><a href="https://sauravhhh.com/LinkUp/">LinkUp</a></div>
+<div><b>MORE</b><a href="https://sauravhhh.com/DropLink/">DropLink</a><a href="https://sauravhhh.com/RailTrack/">RailTrack</a><a href="https://sauravhhh.com/">sauravhhh.com</a></div>
+<div><b>STATUS</b><span>Available for work</span><br><span>Assam, India</span></div></div>
+<p style="color:#8f8672;margin-top:44px">© 2026 Saurabh Saha · Built by Saurabh</p>
+</div></footer>
 
-</body>
-</html>
+<div class="modal" id="modal"><div><div class="big-card" id="bigCard"><small>SAURABH SAHA · ABILITY CARD</small><h3>Builder</h3>
+<div class="skill"><div><span>App building</span><span>90</span></div><div class="bar"><i style="width:90%"></i></div></div>
+<div class="skill"><div><span>Web design</span><span>85</span></div><div class="bar"><i style="width:85%"></i></div></div>
+<div class="skill"><div><span>UI / UX</span><span>85</span></div><div class="bar"><i style="width:85%"></i></div></div>
+<div class="skill"><div><span>Creativity</span><span>88</span></div><div class="bar"><i style="width:88%"></i></div></div>
+<p style="font-weight:650">Artho · Assampedia · LinkUp<br>DropLink · RailTrack</p></div>
+<p style="text-align:center;color:#fff"><button class="btn" id="closeModal" style="border-color:#fff;color:#fff">Close</button></p></div></div>
+
+<script>
+const $=s=>document.querySelector(s);
+function tick(){const d=new Date();$('#clock').textContent='Assam · '+d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}tick();setInterval(tick,30000);
+/* pull cord */
+$('#cord').onclick=()=>{const c=$('#cord');c.classList.add('pulled');setTimeout(()=>{document.body.classList.toggle('dark');c.classList.remove('pulled')},220)};
+/* notepad */
+const roles=['App Builder','Web Developer','UI Designer','Assam Creator','Problem Solver'];let ri=0;
+setInterval(()=>{const p=$('#pad');p.classList.add('flip');setTimeout(()=>{ri=(ri+1)%roles.length;$('#role').textContent=roles[ri];$('#count').textContent=String(ri+1).padStart(2,'0')+' / 05';p.classList.remove('flip')},460)},2600);
+$('#pad').onclick=()=>{ri=(ri+1)%roles.length;$('#role').textContent=roles[ri];$('#count').textContent=String(ri+1).padStart(2,'0')+' / 05'};
+/* menu */
+$('#menuBtn').onclick=()=>$('#menu').classList.add('on');
+document.querySelectorAll('#menu a,[data-close]').forEach(e=>e.onclick=()=>$('#menu').classList.remove('on'));
+/* modal */
+const open=()=>$('#modal').classList.add('on');$('#cardBtn').onclick=open;$('#cardBtn2').onclick=open;$('#miniCard').onclick=open;
+$('#closeModal').onclick=()=>$('#modal').classList.remove('on');$('#modal').onclick=e=>{if(e.target.id==='modal')$('#modal').classList.remove('on')};
+const card=$('#bigCard');
+card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform=`perspective(800px) rotateY(${x*22}deg) rotateX(${-y*22}deg)`});
+card.addEventListener('pointerleave',()=>card.style.transform='');
+/* doors dots */
+const doors=$('#doors');doors.onscroll=()=>{const i=Math.round(doors.scrollLeft/318);$('#dots').textContent=[0,1,2,3,4].map(n=>n===Math.min(i,4)?'●':'○').join(' ')};
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+</script></body></html>
