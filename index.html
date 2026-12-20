@@ -300,9 +300,6 @@ body.locked{overflow:hidden}
 .load-count b{font-size:clamp(64px,18vw,110px);line-height:1;font-weight:700;letter-spacing:-.05em}
 .load-count i{display:block;width:min(34vw,170px);height:2px;background:#ffffff2b;overflow:hidden}
 .load-count em{display:block;height:100%;width:0;background:#d6b26e}
-#enterBtn{position:absolute;left:50%;bottom:19%;transform:translateX(-50%);border:1px solid #ffffff55;background:#f4f1ec;color:#141210;border-radius:999px;padding:14px 28px;font:600 16px Onest,sans-serif;cursor:pointer;animation:enterPulse .8s var(--ease) 1}
-#enterBtn:active{transform:translateX(-50%) scale(.97)}
-@keyframes enterPulse{0%{box-shadow:0 0 0 0 #f4f1ec66}100%{box-shadow:0 0 0 22px transparent}}
 body:not(.entered) main,body:not(.entered) header,body:not(.entered) #cord{opacity:0}
 main,header,#cord{transition:opacity .6s var(--ease)}
 .h-line{display:block;opacity:0;transform:translateY(16px)}
@@ -374,7 +371,7 @@ dialog.modal.on{display:grid}
  .load-pills span{opacity:1;transform:none}
  h2.reveal{clip-path:none;transform:none}
 }
-</style></head><body><div id="loader" role="dialog" aria-label="Loading"><div class="load-pills" aria-hidden="true"><span style="--c:#33302c">Saurabh Saha</span><span style="--c:#1f2f4f">Artho</span><span style="--c:#4a3441">Assampedia</span><span style="--c:#6f7f68">LinkUp</span><span style="--c:#9a4f2a">DropLink</span><span style="--c:#a99294">RailTrack</span></div><button id="enterBtn" hidden>Click to enter</button><div class="load-count"><b id="loadNum">000</b><i><em id="loadBar"></em></i></div></div>
+</style></head><body><div id="loader" role="dialog" aria-label="Loading"><div class="load-pills" aria-hidden="true"><span style="--c:#33302c">Saurabh Saha</span><span style="--c:#1f2f4f">Artho</span><span style="--c:#4a3441">Assampedia</span><span style="--c:#6f7f68">LinkUp</span><span style="--c:#9a4f2a">DropLink</span><span style="--c:#a99294">RailTrack</span></div><div class="load-count"><b id="loadNum">000</b><i><em id="loadBar"></em></i></div></div>
 <header><button class="burger" id="menuBtn" aria-label="Menu"><span><i></i><i></i><i></i></span></button><div class="pill">Local time <b id="clock">--:--</b></div></header>
 <button id="cord" aria-label="Pull for dark mode"><svg viewBox="0 0 44 134" aria-hidden="true"><defs>
 <pattern id="ropePat" width="4" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><rect width="4" height="6" fill="#d9cdb4"/><rect width="2" height="6" fill="#a89472"/><rect x="3.2" width=".8" height="6" fill="#7d6c50"/></pattern>
@@ -524,19 +521,17 @@ dialog.modal.on{display:grid}
 </form></dialog>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-/* loading: pills rise, linear counter, click to enter dark -> light */
+/* loading: pills rise, linear counter, auto enter dark -> light */
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const loader=$('#loader');requestAnimationFrame(()=>loader.classList.add('rise'));
 let ln=0;const loadStart=performance.now();
 function loadTick(t){const k=RM?1:Math.min(1,(t-loadStart)/1500);ln=Math.round(k*100);
 $('#loadNum').textContent=String(ln).padStart(3,'0');$('#loadBar').style.width=ln+'%';
-if(k<1)requestAnimationFrame(loadTick);else{const b=$('#enterBtn');b.hidden=false;b.focus({preventScroll:true})}}
+if(k<1)requestAnimationFrame(loadTick);else{setTimeout(enterSite,RM?60:350)}}
 requestAnimationFrame(loadTick);
 let entered=false;
 function enterSite(){if(entered)return;entered=true;loader.classList.add('leaving');
 setTimeout(()=>{loader.classList.add('done');document.body.classList.add('entered');padLoad()},RM?60:620)}
-$('#enterBtn').onclick=enterSite;
-addEventListener('keydown',e=>{if(!entered&&(e.key==='Enter'||e.key===' '))enterSite()});
 /* notepad card loading percent, under a second */
 function padLoad(){let pc=0;const iv=setInterval(()=>{pc=Math.min(100,pc+20);
 $('#role').textContent=pc<100?'Loading the card '+pc+'%':roles[ri];
