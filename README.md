@@ -1,9 +1,11 @@
-# Portfolio
+# Portfolio — Saurabh Saha
 
-Single-page portfolio for Saurabh Saha. Plain HTML, CSS and vanilla JS in `index.html`, no dependencies.
+Static portfolio: plain HTML, CSS and vanilla JS, no build step, no dependencies.
+`index.html` is the home page (loader, hero notepad, doors, timeline, contact modal).
+One folder per app: `artho/`, `assampedia/`, `linkup/`, `droplink/`, `railtrack/`, plus `legal/`.
 
 ## Hosting on GitHub Pages
-1. Push `index.html` (and `.nojekyll`) to the `main` branch.
+1. `git init`, commit, push to `main`.
 2. Repo Settings → Pages → Source: Deploy from a branch → `main` / root.
 3. The site serves at the repo's Pages address; a custom domain can point at it.
 
