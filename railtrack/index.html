@@ -3,18 +3,7 @@
 <meta name="theme-color" content="#1A1818"><link rel="canonical" href="https://sauravhhh.com/Portfolio/railtrack/">
 <meta property="og:type" content="website"><meta property="og:title" content="RailTrack — Saurabh Saha"><meta property="og:description" content="RailTrack shows live trains, stations and routes in a fast, phone-first design."><meta property="og:url" content="https://sauravhhh.com/Portfolio/railtrack/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>*{box-sizing:border-box}body{margin:0;background:#e9e6e2;color:#1a1818;font-family:'Schibsted Grotesk',system-ui,sans-serif;overflow-x:hidden}
-.wrap{max-width:760px;margin:0 auto;padding:22px 20px 70px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid #cfc8bd;border-radius:999px;padding:11px 18px;text-decoration:none;color:inherit;font-weight:600;background:#f4f1ec}
-.pill:active{transform:scale(.97)}.mono{font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.14em;font-size:12px;color:#6f6450}
-h1{font-size:clamp(44px,11vw,76px);line-height:.98;letter-spacing:-.03em;margin:26px 0 10px}.lead{font-size:20px;line-height:1.5;color:#4c463e}
-.phone{width:min(300px,80vw);aspect-ratio:9/18.5;margin:38px auto;border:10px solid #1a1818;border-radius:42px;background:#a99294;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transform:rotate(-3deg);box-shadow:0 34px 60px #1a181833;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
-.phone.in{transform:rotate(0)}.glyph{font-size:92px;font-weight:800}.phone b{font-size:26px}.phone span{opacity:.85}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:30px 0}.card{background:#f7f4ef;border:1px solid #ddd5c8;border-radius:20px;padding:20px;font-weight:700}
-.card small{display:block;font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.12em;color:#8a7f6d;margin-bottom:8px}
-.btns{display:flex;flex-wrap:wrap;gap:12px}.solid{background:#1a1818;color:#f4f1ec;border-color:#1a1818}
-footer{margin-top:56px;border-top:1px solid #d8d0c2;padding-top:20px;color:#6f6450;font-size:14px}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}.phone{transform:none}}</style></head><body><div class="wrap">
+<link rel="stylesheet" href="../app.css"><style>:root{--phone-bg:#a99294}</style></head><body><div class="wrap">
 <div class="top"><a class="pill" href="../#work">← Back to the doors</a><a class="pill" href="../">Menu</a></div>
 <p class="mono" style="margin-top:34px">Saurabh Saha · Trains</p>
 <h1>RailTrack</h1><p class="lead">RailTrack shows live trains, stations and routes in a fast, phone-first design.</p><p class="lead">Live train status, station boards, routes between stations and PNR, with Assam stations built in for instant search.</p>
@@ -22,5 +11,5 @@ footer{margin-top:56px;border-top:1px solid #d8d0c2;padding-top:20px;color:#6f64
 <div class="cards"><div class="card"><small>01 · Trains</small>Live status</div><div class="card"><small>02 · Trains</small>Station board</div><div class="card"><small>03 · Trains</small>Routes</div><div class="card"><small>04 · Trains</small>PNR check</div></div>
 <div class="btns"><a class="pill solid" href="https://sauravhhh.com/RailTrack/" target="_blank" rel="noopener">Open RailTrack live ↗</a><a class="pill" href="mailto:saurabh@myagent.mx?subject=Hire%3A%20RailTrack">Hire me</a></div>
 <footer>© 2026 Saurabh Saha. Designed and built by Saurabh. · <a href="../legal/">Privacy &amp; credits</a></footer>
-</div><script>new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('in'))).observe(document.getElementById('phone'))</script>
+</div><script src="../app.js"></script>
 </body></html>
