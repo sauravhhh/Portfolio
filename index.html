@@ -371,6 +371,36 @@ dialog.modal.on{display:grid}
  .load-pills span{opacity:1;transform:none}
  h2.reveal{clip-path:none;transform:none}
 }
+
+/* door text fit: no clipping on mobile */
+.door .leaf{overflow:hidden}
+.door h3{max-width:100%;overflow-wrap:break-word}
+.door p{max-width:100%;overflow-wrap:break-word}
+@media(max-width:560px){
+ :root{--dw:min(238px,64vw)}
+ .work .sticky{padding:76px 0 18px;justify-content:flex-start}
+ .work .head h2{font-size:34px}
+ .doors-viewport{margin-top:14px}
+ .doors{padding:10px calc(50vw - var(--dw)/2) 12px}
+ .door{height:min(430px,52svh);min-height:350px}
+ .door .leaf{padding:36px 20px 20px}
+ .door .plate{font-size:9.5px;letter-spacing:.16em;padding:8px 12px;white-space:nowrap}
+ .door .glyph{font-size:42px;margin-top:18px}
+ .door h3{font-size:27px;line-height:1.05;margin:auto 0 7px}
+ .door p{font-size:13px;line-height:1.45;margin:0 2px}
+ .door .open{font-size:14px;margin-top:12px}
+ .indicators{margin-top:10px}
+ .swipe-hint{margin-top:10px}
+ .door .knob{top:47%;right:24px}.door .key{top:calc(47% + 24px);right:30px}
+}
+@media(max-height:720px) and (max-width:560px){
+ .work .head .lead{display:none}
+ .door{height:min(370px,47svh);min-height:305px}
+ .checks li{padding:6px 10px;font-size:9.5px}
+ .doors-viewport{margin-top:10px}
+ .door .glyph{font-size:36px;margin-top:12px}
+ .door h3{font-size:25px}
+}
 </style></head><body><div id="loader" role="dialog" aria-label="Loading"><div class="load-pills" aria-hidden="true"><span style="--c:#33302c">Saurabh Saha</span><span style="--c:#1f2f4f">Artho</span><span style="--c:#4a3441">Assampedia</span><span style="--c:#6f7f68">LinkUp</span><span style="--c:#9a4f2a">DropLink</span><span style="--c:#a99294">RailTrack</span></div><div class="load-count"><b id="loadNum">000</b><i><em id="loadBar"></em></i></div></div>
 <header><button class="burger" id="menuBtn" aria-label="Menu"><span><i></i><i></i><i></i></span></button><div class="pill">Local time <b id="clock">--:--</b></div></header>
 <button id="cord" aria-label="Pull for dark mode"><svg viewBox="0 0 44 134" aria-hidden="true"><defs>
