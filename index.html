@@ -419,6 +419,28 @@ dialog.modal.on{display:grid}
  100%{transform:translateY(0) scaleY(1) rotate(0deg)}
 }
 @media(prefers-reduced-motion:reduce){#cord.bounce{animation:none}}
+
+/* real pull cord: fixed ceiling anchor, rope redrawn to bulb, drag + spring */
+#cord{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+#cord.dragging{cursor:grabbing}
+#cord.bounce{animation:none}
+#cord svg{overflow:visible}
+#bulbGroup{will-change:transform}
+@media(prefers-reduced-motion:reduce){#cord{touch-action:auto}}
+
+/* loader mobile safe-area: counter + pills fully visible, never clipped */
+#loader{height:100dvh;max-height:100dvh;padding:calc(16px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom));box-sizing:border-box;overflow:hidden}
+.load-pills{transform:translateY(-4dvh);max-width:92vw}
+.load-pills span{max-width:88vw;box-sizing:border-box}
+.load-count{left:20px;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));gap:14px}
+.load-count b{font-size:clamp(46px,14vw,76px);line-height:.95;padding-bottom:.06em}
+.load-count i{flex:1;width:auto;min-width:60px}
+@media(max-height:720px){
+ .load-pills{transform:translateY(-7dvh)}
+ .load-pills span{padding:11px 28px;font-size:16px;min-width:168px;margin:-4px 0}
+ .load-count b{font-size:clamp(40px,12vw,58px)}
+}
+@media(max-width:380px){.load-pills span{min-width:160px;padding:13px 24px;font-size:17px}}
 </style></head><body><div id="loader" role="dialog" aria-label="Loading"><div class="load-pills" aria-hidden="true"><span style="--c:#33302c">Saurabh Saha</span><span style="--c:#1f2f4f">Artho</span><span style="--c:#4a3441">Assampedia</span><span style="--c:#6f7f68">LinkUp</span><span style="--c:#9a4f2a">DropLink</span><span style="--c:#a99294">RailTrack</span></div><div class="load-count"><b id="loadNum">000</b><i><em id="loadBar"></em></i></div></div>
 <header><button class="burger" id="menuBtn" aria-label="Menu"><span><i></i><i></i><i></i></span></button><div class="pill">Local time <b id="clock">--:--</b></div></header>
 <button id="cord" aria-label="Pull for dark mode"><svg viewBox="0 0 44 134" aria-hidden="true"><defs>
@@ -428,7 +450,12 @@ dialog.modal.on{display:grid}
 <filter id="cordBlur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.2"/></filter>
 <filter id="hlBlur" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="1.1"/></filter>
 </defs>
-<rect x="20.3" y="-2" width="3.4" height="90" fill="url(#ropePat)" stroke="#8a795c" stroke-width=".45"/>
+<path id="ropeShadow" d="M24 -6 L24 88" fill="none" stroke="#2b1c10" stroke-width="4.6" stroke-linecap="round" opacity=".18" filter="url(#cordBlur)"/>
+<path id="ropeBase" d="M22 -6 L22 88" fill="none" stroke="#c9b48c" stroke-width="3.9" stroke-linecap="round"/>
+<path id="ropeStrandA" d="M22 -6 L22 88" fill="none" stroke="#a68d63" stroke-width="3.9" stroke-linecap="butt" stroke-dasharray="5.4 2.8"/>
+<path id="ropeStrandB" d="M22 -6 L22 88" fill="none" stroke="#e8dab9" stroke-width="3.9" stroke-linecap="butt" stroke-dasharray="5.4 2.8" stroke-dashoffset="4.1"/>
+<path id="ropeCore" d="M22 -6 L22 88" fill="none" stroke="#7d6847" stroke-width=".9" stroke-linecap="round" stroke-dasharray="1.4 6.8" opacity=".45"/>
+<g id="bulbGroup">
 <path d="M26 96 C30 104 35 110 35 118 C35 127 30 133 25 133 C20 133 16 128 16 121 C16 112 22 103 26 96Z" fill="#2b1c10" opacity=".28" filter="url(#cordBlur)"/>
 <rect x="18.4" y="86" width="7.2" height="9.5" rx="1.6" fill="url(#brass)" stroke="#5d4218" stroke-width=".5"/>
 <path d="M18.6 89h6.8M18.6 91.8h6.8M18.6 94.4h6.8" stroke="#6d4e1c" stroke-width=".65" opacity=".75"/>
@@ -436,7 +463,7 @@ dialog.modal.on{display:grid}
 <path d="M25.5 102 C29 107 31.4 111.5 31.6 117.5 C31.7 124 28 129.2 23.2 129.9 C27 124.5 28.2 113 25.5 102Z" fill="#2e1809" opacity=".34"/>
 <ellipse cx="17.6" cy="114" rx="2.5" ry="8.5" fill="#fff4e2" opacity=".52" filter="url(#hlBlur)" transform="rotate(-13 17.6 114)"/>
 <ellipse cx="18.4" cy="108" rx="1.15" ry="3.4" fill="#ffffff" opacity=".5" filter="url(#hlBlur)" transform="rotate(-16 18.4 108)"/>
-</svg><span>PULL</span></button>
+</g></svg><span>PULL</span></button>
 
 <nav class="overlay" id="menu"><button class="close" data-close aria-label="Close">✕</button>
 <a href="#home"><span>01</span>Home</a>
@@ -589,12 +616,64 @@ if(pc>=100)clearInterval(iv)},RM?10:110)}
 function tick(){const d=new Date(),h=d.getHours()%12||12,t=h+':'+String(d.getMinutes()).padStart(2,'0')+(d.getHours()>=12?'pm':'am');
 $('#clock').textContent=t;$('#footClock').textContent='Local time '+t}
 tick();setInterval(tick,20000);
-/* pull cord dark mode: bouncy stretch, spring back, sway */
-$('#cord').onclick=()=>{const c=$('#cord');
-if(RM){document.body.classList.toggle('dark');return}
-c.classList.remove('bounce');void c.offsetWidth;c.classList.add('bounce');
-setTimeout(()=>document.body.classList.toggle('dark'),210);
-c.addEventListener('animationend',()=>c.classList.remove('bounce'),{once:true})};
+/* pull cord: real drag, rope stretches from fixed anchor (never breaks/detaches),
+   switch clicks at threshold, spring bounce + sway on release */
+(()=>{const c=$('#cord'),bulb=$('#bulbGroup'),
+paths=[$('#ropeShadow'),$('#ropeBase'),$('#ropeStrandA'),$('#ropeStrandB'),$('#ropeCore')];
+const AX=22,AY=-6,BY=88,THRESH=38;
+let x=0,y=0,vx=0,vy=0,raf=0,dragging=false,pid=null,sx=0,sy=0,maxY=0,t0=0,fired=false,suppressClick=false,lastT=0,lastX=0,lastY=0;
+function render(){
+ bulb.setAttribute('transform',`translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${(x*.22).toFixed(2)} 22 96)`);
+ /* rope: anchor fixed at ceiling, end glued to brass cap; sag sideways when slack */
+ const ex=AX+x,ey=BY+y,slack=Math.max(0,-y);
+ const cx=AX+x*.28+slack*.9,cy=AY+(ey-AY)*.45+slack*.4;
+ const d=`M${AX} ${AY} Q${cx.toFixed(2)} ${cy.toFixed(2)} ${ex.toFixed(2)} ${ey.toFixed(2)}`;
+ const len=Math.hypot(ex-AX,ey-AY);
+ paths.forEach((p,i)=>{p.setAttribute('d',i===0?d.replace(/^M[\d.-]+/, 'M'+(AX+2.5)):d)});
+ /* twist tightens as rope stretches */
+ $('#ropeStrandA').style.strokeDashoffset=(-len*.85).toFixed(1);
+ $('#ropeStrandB').style.strokeDashoffset=(4.1-len*.85).toFixed(1);
+ $('#ropeCore').style.strokeDashoffset=(-len*.5).toFixed(1);
+}
+function fire(){if(fired)return;fired=true;document.body.classList.toggle('dark');
+ if(navigator.vibrate)navigator.vibrate(12)}
+function spring(){cancelAnimationFrame(raf);let prev=performance.now();
+ const step=now=>{const dt=Math.min(.032,(now-prev)/1000);prev=now;
+  /* under-damped spring: bounce past rest, sway decays like a real cord */
+  const k=150,damp=5.2;
+  vx+=(-k*x-damp*vx)*dt;vy+=(-k*y-damp*vy)*dt;x+=vx*dt;y+=vy*dt;render();
+  if(Math.abs(x)>.08||Math.abs(y)>.08||Math.abs(vx)>2||Math.abs(vy)>2)raf=requestAnimationFrame(step);
+  else{x=y=vx=vy=0;render()}};
+ raf=requestAnimationFrame(step)}
+function resist(v,soft,hard){const a=Math.abs(v);if(a<=soft)return v;
+ return Math.sign(v)*Math.min(hard,soft+(a-soft)*.32)}
+c.addEventListener('pointerdown',e=>{if(RM)return;dragging=true;pid=e.pointerId;
+ sx=e.clientX-x;sy=e.clientY-y;maxY=y;fired=false;t0=performance.now();
+ lastT=t0;lastX=x;lastY=y;vx=vy=0;cancelAnimationFrame(raf);
+ c.setPointerCapture(pid);c.classList.add('dragging');e.preventDefault()});
+c.addEventListener('pointermove',e=>{if(!dragging||e.pointerId!==pid)return;
+ x=resist(e.clientX-sx,26,44);y=resist(e.clientY-sy,58,88);if(y<-14)y=-14;
+ maxY=Math.max(maxY,y);
+ const now=performance.now(),dt=Math.max(1,now-lastT)/1000;
+ vx=(x-lastX)/dt;vy=(y-lastY)/dt;lastT=now;lastX=x;lastY=y;
+ if(y>=THRESH)fire();
+ render()});
+function endDrag(e){if(!dragging||e.pointerId!==pid)return;dragging=false;
+ c.classList.remove('dragging');suppressClick=true;
+ const tap=maxY<8&&performance.now()-t0<350;
+ if(tap&&!fired){ /* plain tap: pull it for you, click switch, let go */
+   let start=performance.now();
+   const pull=now=>{const t=Math.min(1,(now-start)/190);
+     y=46*Math.sin(t*Math.PI/2);x=3*Math.sin(t*Math.PI);render();
+     if(t<1)raf=requestAnimationFrame(pull);else{fire();vy=60;vx=-24;spring()}};
+   raf=requestAnimationFrame(pull);return}
+ vx=Math.max(-420,Math.min(420,vx));vy=Math.max(-420,Math.min(420,vy));
+ spring()}
+c.addEventListener('pointerup',endDrag);
+c.addEventListener('pointercancel',endDrag);
+c.addEventListener('click',e=>{if(suppressClick){suppressClick=false;e.preventDefault();return}
+ if(RM||e.detail===0)document.body.classList.toggle('dark')});
+render()})();
 /* notepad flip */
 const CONFIG={name:'Saurabh Saha',email:'saurabh@myagent.mx',roles:['Web Developer','App Developer','UI Designer','App Builder','Problem Solver']};
 const roles=CONFIG.roles;let ri=1,flipping=false;
