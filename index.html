@@ -401,6 +401,24 @@ dialog.modal.on{display:grid}
  .door .glyph{font-size:36px;margin-top:12px}
  .door h3{font-size:25px}
 }
+
+/* bouncy pull cord: stretch down, spring back, bulb sway */
+#cord{transform-origin:50% 0;cursor:grab;-webkit-tap-highlight-color:transparent}
+#cord:active{cursor:grabbing}
+#cord:active,#cord.pulled{transform:none}
+#cord.bounce{animation:cordBounce 1.15s cubic-bezier(.34,1.4,.64,1) 1}
+@keyframes cordBounce{
+ 0%{transform:translateY(0) scaleY(1) rotate(0deg)}
+ 16%{transform:translateY(28px) scaleY(1.16) rotate(1.5deg)}
+ 30%{transform:translateY(24px) scaleY(1.13) rotate(-1deg)}
+ 44%{transform:translateY(-9px) scaleY(.95) rotate(-5deg)}
+ 58%{transform:translateY(11px) scaleY(1.06) rotate(3.5deg)}
+ 71%{transform:translateY(-5px) scaleY(.98) rotate(-2.2deg)}
+ 83%{transform:translateY(5px) scaleY(1.02) rotate(1.2deg)}
+ 92%{transform:translateY(-2px) rotate(-.6deg)}
+ 100%{transform:translateY(0) scaleY(1) rotate(0deg)}
+}
+@media(prefers-reduced-motion:reduce){#cord.bounce{animation:none}}
 </style></head><body><div id="loader" role="dialog" aria-label="Loading"><div class="load-pills" aria-hidden="true"><span style="--c:#33302c">Saurabh Saha</span><span style="--c:#1f2f4f">Artho</span><span style="--c:#4a3441">Assampedia</span><span style="--c:#6f7f68">LinkUp</span><span style="--c:#9a4f2a">DropLink</span><span style="--c:#a99294">RailTrack</span></div><div class="load-count"><b id="loadNum">000</b><i><em id="loadBar"></em></i></div></div>
 <header><button class="burger" id="menuBtn" aria-label="Menu"><span><i></i><i></i><i></i></span></button><div class="pill">Local time <b id="clock">--:--</b></div></header>
 <button id="cord" aria-label="Pull for dark mode"><svg viewBox="0 0 44 134" aria-hidden="true"><defs>
@@ -571,9 +589,12 @@ if(pc>=100)clearInterval(iv)},RM?10:110)}
 function tick(){const d=new Date(),h=d.getHours()%12||12,t=h+':'+String(d.getMinutes()).padStart(2,'0')+(d.getHours()>=12?'pm':'am');
 $('#clock').textContent=t;$('#footClock').textContent='Local time '+t}
 tick();setInterval(tick,20000);
-/* pull cord dark mode */
-$('#cord').onclick=()=>{const c=$('#cord');c.classList.add('pulled');
-setTimeout(()=>{document.body.classList.toggle('dark');c.classList.remove('pulled')},240)};
+/* pull cord dark mode: bouncy stretch, spring back, sway */
+$('#cord').onclick=()=>{const c=$('#cord');
+if(RM){document.body.classList.toggle('dark');return}
+c.classList.remove('bounce');void c.offsetWidth;c.classList.add('bounce');
+setTimeout(()=>document.body.classList.toggle('dark'),210);
+c.addEventListener('animationend',()=>c.classList.remove('bounce'),{once:true})};
 /* notepad flip */
 const CONFIG={name:'Saurabh Saha',email:'saurabh@myagent.mx',roles:['Web Developer','App Developer','UI Designer','App Builder','Problem Solver']};
 const roles=CONFIG.roles;let ri=1,flipping=false;
