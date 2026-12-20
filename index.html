@@ -281,7 +281,97 @@ body.dark .proj-card.live{background:#f2ece2;color:#141210}
 .proj-card.live .arr{width:48px;height:48px;flex:none;border-radius:50%;background:#f4f1ec;color:#141210;display:grid;place-items:center;font-size:22px}
 body.dark .proj-card.live .arr{background:#141210;color:#f2ece2}
 body.locked{overflow:hidden}
-</style></head><body><div id="loader"><div><b id="loadNum">000</b><small>LOADING</small></div></div>
+/* ===== motion spec pass ===== */
+:root{--ease:cubic-bezier(.2,.7,.2,1);--ease-io:cubic-bezier(.45,0,.2,1)}
+:focus-visible{outline:3px solid #b98f45;outline-offset:3px;border-radius:8px}
+#loader{background:radial-gradient(720px 480px at 50% 38%,#2b2118 0,#0b0a0a 64%);color:#f2ece2;transition:opacity .7s var(--ease),visibility .7s;z-index:300}
+#loader.done{opacity:0;visibility:hidden;pointer-events:none}
+.load-pills{display:flex;flex-direction:column;align-items:center}
+.load-pills span{--c:#333;min-width:190px;text-align:center;padding:15px 34px;margin:-5px 0;border-radius:999px;color:#f4f1ec;font-weight:700;font-size:19px;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 72%,#fff) 0,var(--c) 38%,color-mix(in srgb,var(--c) 72%,#000) 100%);box-shadow:inset 0 1px 0 #ffffff55,inset 0 -2px 5px #0007,0 14px 28px #0008;opacity:0;transform:translateY(46px) rotate(var(--r,0deg))}
+.load-pills span:nth-child(odd){--r:-2deg}.load-pills span:nth-child(even){--r:2deg}
+#loader.rise .load-pills span{opacity:1;transform:translateY(0) rotate(var(--r));transition:opacity .55s var(--ease),transform .65s var(--ease)}
+#loader.rise .load-pills span:nth-child(1){transition-delay:0ms}#loader.rise .load-pills span:nth-child(2){transition-delay:120ms}#loader.rise .load-pills span:nth-child(3){transition-delay:240ms}#loader.rise .load-pills span:nth-child(4){transition-delay:360ms}#loader.rise .load-pills span:nth-child(5){transition-delay:480ms}#loader.rise .load-pills span:nth-child(6){transition-delay:600ms}
+#loader.leaving .load-pills span{opacity:0;transform:translateY(70px) rotate(var(--r));transition:opacity .45s var(--ease-io),transform .55s var(--ease-io)}
+#loader.leaving .load-pills span:nth-child(6){transition-delay:0ms}#loader.leaving .load-pills span:nth-child(5){transition-delay:70ms}#loader.leaving .load-pills span:nth-child(4){transition-delay:140ms}#loader.leaving .load-pills span:nth-child(3){transition-delay:210ms}#loader.leaving .load-pills span:nth-child(2){transition-delay:280ms}#loader.leaving .load-pills span:nth-child(1){transition-delay:350ms}
+.load-count{position:absolute;left:22px;bottom:26px;display:flex;align-items:center;gap:16px}
+.load-count b{font-size:clamp(64px,18vw,110px);line-height:1;font-weight:700;letter-spacing:-.05em}
+.load-count i{display:block;width:min(34vw,170px);height:2px;background:#ffffff2b;overflow:hidden}
+.load-count em{display:block;height:100%;width:0;background:#d6b26e}
+#enterBtn{position:absolute;left:50%;bottom:19%;transform:translateX(-50%);border:1px solid #ffffff55;background:#f4f1ec;color:#141210;border-radius:999px;padding:14px 28px;font:600 16px Onest,sans-serif;cursor:pointer;animation:enterPulse .8s var(--ease) 1}
+#enterBtn:active{transform:translateX(-50%) scale(.97)}
+@keyframes enterPulse{0%{box-shadow:0 0 0 0 #f4f1ec66}100%{box-shadow:0 0 0 22px transparent}}
+body:not(.entered) main,body:not(.entered) header,body:not(.entered) #cord{opacity:0}
+main,header,#cord{transition:opacity .6s var(--ease)}
+.h-line{display:block;opacity:0;transform:translateY(16px)}
+body.entered .h-line{opacity:1;transform:none;transition:opacity .6s var(--ease) .3s,transform .6s var(--ease) .3s}
+body.entered .h-line.grey{transition-delay:.5s}
+.eyebrow,.hero .btns,.portrait,.hero .cues,.cardlink{opacity:0;transform:translateY(14px)}
+body.entered .eyebrow,body.entered .hero .btns,body.entered .portrait,body.entered .hero .cues,body.entered .cardlink{opacity:1;transform:none;transition:opacity .6s var(--ease) .55s,transform .6s var(--ease) .55s}
+.pad{opacity:0}body.entered .pad{opacity:1;transition:opacity .5s var(--ease) .45s}
+.pad .sheet{transition:transform .55s var(--ease-io),opacity .55s,box-shadow .55s;transform-origin:top center}
+.pad.flip .sheet{transform:rotateX(-90deg);opacity:.15;box-shadow:0 26px 30px #0003}
+.btn .arr{transition:transform .3s var(--ease)}
+.btn:hover .arr,.btn:focus-visible .arr{transform:translateX(4px)}
+/* doors feel */
+.doors-viewport{position:relative}
+.doors-viewport:after{content:"";position:absolute;left:0;right:0;bottom:8px;height:14px;background:linear-gradient(#00000014,#00000005);border-top:2px solid var(--line);pointer-events:none}
+.swipe-hint{text-align:center;font:600 11px ui-monospace,monospace;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-top:16px;transition:opacity .5s}
+.swipe-hint.gone{opacity:0}
+.door{transition:transform .5s var(--ease),filter .4s,opacity .3s}
+.door.dim{transform:scale(.92);filter:brightness(.82) saturate(.8)}
+.door .leaf{transition:transform .6s var(--ease-io),box-shadow .6s,filter .25s}
+.door:active .leaf{filter:brightness(.88)}
+.door:active .knob{box-shadow:0 0 0 5px #ffeec066,0 3px 8px #0007}
+@media(hover:hover){.door:not(.opening):hover .leaf{transform:rotateY(-7deg)}}
+.swap{transition:opacity .25s var(--ease),transform .25s var(--ease)}
+.swap.out{opacity:0;transform:translateY(8px)}
+.indicators i{transition:width .3s var(--ease),background .3s}
+.work.fading .head,.work.fading .indicators,.work.fading .door:not(.opening){opacity:0;transform:translateY(10px)}
+.work .head,.indicators{transition:opacity .2s,transform .2s}
+.door-zoom{position:fixed;z-index:120;background:radial-gradient(120% 90% at 50% 15%,#fff8e6,#ece9e4 55%);border-radius:140px 140px 14px 14px;pointer-events:none;box-shadow:0 30px 70px #0005}
+dialog.door-panel{border:0;width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;border-radius:34px 34px 0 0;transform:none;visibility:visible}
+dialog.door-panel::backdrop{background:#0b0a0a66}
+dialog.door-panel .inner>*{opacity:0;transform:translateY(18px)}
+dialog.door-panel.on .inner>*{opacity:1;transform:none;transition:opacity .55s var(--ease),transform .55s var(--ease)}
+dialog.door-panel.on .inner>*:nth-child(1){transition-delay:.02s}dialog.door-panel.on .inner>*:nth-child(2){transition-delay:.08s}dialog.door-panel.on .inner>*:nth-child(3){transition-delay:.14s}dialog.door-panel.on .inner>*:nth-child(4){transition-delay:.2s}dialog.door-panel.on .inner>*:nth-child(5){transition-delay:.26s}
+.door.settle .leaf{animation:doorSettle .55s var(--ease-io)}
+@keyframes doorSettle{0%{transform:rotateY(-24deg)}55%{transform:rotateY(2deg)}100%{transform:rotateY(0)}}
+.proj-card{transform:rotate(-3deg);transition:transform .6s var(--ease),opacity .6s;box-shadow:0 16px 30px #0002}
+.proj-card.in{transform:rotate(0)}
+/* timeline odometer + reveal */
+.odo{display:inline-flex;align-items:center;gap:2px;font-size:13px}
+.odo .dig{width:.72em;height:1.25em;overflow:hidden;display:inline-block}
+.odo .dig b{display:block;font-weight:700;transition:transform .5s var(--ease)}
+.odo .dig b i{display:block;height:1.25em;line-height:1.25em;font-style:normal;text-align:center}
+.tl article{opacity:.45;transition:opacity .4s var(--ease)}
+.tl article.active{opacity:1}
+h2.reveal{clip-path:inset(0 0 100% 0);transform:translateY(24px);transition:clip-path .8s var(--ease),transform .8s var(--ease)}
+h2.reveal.in{clip-path:inset(0 0 0 0);transform:none}
+/* dialogs: hire + ability */
+dialog.modal{border:0;width:100vw;max-width:none;height:100dvh;max-height:none;margin:0}
+dialog.modal.on{display:grid}
+#hireModal{border:0;padding:0;background:transparent;max-width:min(440px,92vw);width:100%}
+#hireModal::backdrop{background:#0b0a0a88;backdrop-filter:blur(4px)}
+.hire-card{background:var(--card);color:var(--ink);border-radius:28px;padding:30px;position:relative;box-shadow:0 34px 80px #0007}
+#hireModal[open] .hire-card{animation:hireIn .25s var(--ease)}
+@keyframes hireIn{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+.hire-card h3{font-size:32px;letter-spacing:-.02em;margin:10px 0 20px}
+.hire-card label{display:block;margin:10px 0;cursor:pointer}
+.hire-card label span{display:block;border:1.5px solid var(--line);border-radius:16px;padding:15px 18px;font-weight:600;transition:border-color .25s,background .25s}
+.hire-card input{position:absolute;opacity:0}
+.hire-card input:checked+span{border-color:var(--ink);background:#fff;color:#141210}
+.hire-card input:focus-visible+span{outline:3px solid #b98f45;outline-offset:2px}
+.hire-x{position:absolute;top:16px;right:16px;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+#writeEmail{margin-top:18px;width:100%;justify-content:center;display:flex;align-items:center;gap:14px}
+#hireDone{animation:hireIn .35s var(--ease)}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation-duration:.01ms!important;transition-duration:.2s!important}
+ .h-line,.eyebrow,.hero .btns,.portrait,.hero .cues,.cardlink,.pad{opacity:1!important;transform:none!important}
+ body:not(.entered) main,body:not(.entered) header,body:not(.entered) #cord{opacity:1}
+ .load-pills span{opacity:1;transform:none}
+ h2.reveal{clip-path:none;transform:none}
+}
+</style></head><body><div id="loader" role="dialog" aria-label="Loading"><div class="load-pills" aria-hidden="true"><span style="--c:#33302c">Web</span><span style="--c:#274156">Apps</span><span style="--c:#5b2a4a">UI / UX</span><span style="--c:#5c6b52">Assam</span><span style="--c:#9a4a22">Design</span><span style="--c:#7a5a6b">Build</span></div><button id="enterBtn" hidden>Click to enter</button><div class="load-count"><b id="loadNum">000</b><i><em id="loadBar"></em></i></div></div>
 <header><button class="burger" id="menuBtn" aria-label="Menu"><span><i></i><i></i><i></i></span></button><div class="pill">Local time <b id="clock">--:--</b></div></header>
 <button id="cord" aria-label="Pull for dark mode"><svg viewBox="0 0 44 134" aria-hidden="true"><defs>
 <pattern id="ropePat" width="4" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><rect width="4" height="6" fill="#d9cdb4"/><rect width="2" height="6" fill="#a89472"/><rect x="3.2" width=".8" height="6" fill="#7d6c50"/></pattern>
@@ -312,10 +402,10 @@ body.locked{overflow:hidden}
 <main>
 <section class="hero" id="home">
 <div class="eyebrow"><i></i>Independent Builder</div>
-<h1>Hi, I'm Saurabh.<span class="grey">I am a</span></h1>
+<h1><span class="h-line">Hi, I'm Saurabh.</span><span class="grey h-line">I am a</span></h1>
 <div class="pad" id="pad" title="Tap to flip"><div class="rings"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<div class="sheet"><div id="role">App Developer</div><div id="count">02 / 05</div></div></div>
-<div class="btns"><a class="btn solid" href="mailto:saurabh@myagent.mx">Hire me <span class="arr">→</span></a><a class="btn" href="#work">See my work</a></div>
+<div class="sheet"><div id="role">Loading the card 0%</div><div id="count">02 / 05</div></div></div>
+<div class="btns"><a class="btn solid hireBtn" href="mailto:saurabh@myagent.mx">Hire me <span class="arr">→</span></a><a class="btn" href="#work">See my work</a></div>
 <div class="portrait" aria-label="Desk with laptop, phone, notebook and app tiles illustration"><svg viewBox="0 0 640 560" role="img" aria-hidden="true">
 <rect width="640" height="560" fill="#e9e5de"/>
 <circle cx="520" cy="96" r="58" fill="#ddd5c7"/><circle cx="92" cy="150" r="34" fill="#ddd5c7"/>
@@ -359,19 +449,19 @@ body.locked{overflow:hidden}
 <p class="lead" id="doorLead" style="margin:0"></p>
 <ul class="checks" id="doorChecks"></ul>
 </div></div>
-<div class="doors-viewport"><div class="doors" id="doors"></div></div>
+<div class="swipe-hint" id="swipeHint">Swipe along the wall</div><div class="doors-viewport"><div class="doors" id="doors"></div></div>
 <div class="indicators" id="indicators"></div>
-<div class="door-panel" id="doorPanel" aria-hidden="true"><div class="inner">
+<dialog class="door-panel" id="doorPanel" aria-label="Project details"><div class="inner">
 <button class="back-pill" id="doorBack">←&nbsp; Back to doors</button>
 <div style="margin-top:30px"><span class="plate2" id="panelPlate"></span></div>
 <h3 id="panelName"></h3><p class="desc" id="panelDesc"></p>
 <div class="proj-cards" id="panelCards"></div>
-</div></div>
+</div></dialog>
 </div></section>
 
 <section class="story" id="story"><div class="wrap">
 <div class="kicker">My story</div><h2>Back through<br>the years.</h2>
-<div class="tl-bar"><b id="tlYear">2026 — Now</b><span class="mono" id="tlCount">01 / 04</span><div class="tl-progress"><i id="tlBar"></i></div></div>
+<div class="tl-bar"><b id="tlYear">2026 — Now</b><span class="mono odo" id="tlCount" aria-label="01 of 04"></span><div class="tl-progress"><i id="tlBar"></i></div></div>
 <div class="tl" id="tl"><div class="fill" id="tlFill"></div>
 <article data-year="2026 — Now"><time>2026 — NOW</time><h3>Building apps, every week</h3><p>Working at AB Enterprise in Guwahati, and shipping apps like DropLink and RailTrack on the side.</p></article>
 <article data-year="2024 — 2026"><time>2024 — 2026</time><h3>M.Com, IGNOU</h3><p>Master’s in Commerce, along with a PGDCA in computer applications.</p></article>
@@ -391,7 +481,7 @@ body.locked{overflow:hidden}
 <footer id="contact"><div class="wrap">
 <div class="kicker">Contact</div>
 <h2>Have an idea?<br><span class="tone">Let’s build it together.</span></h2>
-<div class="btns" style="justify-content:flex-start"><a class="btn solid" href="mailto:saurabh@myagent.mx">Hire me</a><a class="btn" href="#work">See my work</a></div>
+<div class="btns" style="justify-content:flex-start"><a class="btn solid hireBtn" href="mailto:saurabh@myagent.mx">Hire me</a><a class="btn" href="#work">See my work</a></div>
 <div class="cols">
 <div><b>WORK</b><a href="https://arthoo.vercel.app/">Artho</a><a href="https://assampedia.com/">Assampedia</a><a href="https://sauravhhh.com/LinkUp/">LinkUp</a><a href="https://sauravhhh.com/DropLink/">DropLink</a><a href="https://sauravhhh.com/RailTrack/">RailTrack</a></div>
 <div><b>NAVIGATE</b><a href="#home">Home</a><a href="#work">My Work</a><a href="#story">My Story</a><a href="#ability">Ability Card</a></div>
@@ -402,7 +492,7 @@ body.locked{overflow:hidden}
 
 <button id="toTop" aria-label="Back to top"><svg viewBox="0 0 54 54"><circle id="ring" cx="27" cy="27" r="24"></circle></svg>↑</button>
 
-<div class="modal" id="modal"><div>
+<dialog class="modal" id="modal" aria-label="Ability card"><div>
 <div class="card-scene"><div class="big-card" id="bigCard">
 <div class="face"><small>SAURABH SAHA · ABILITY CARD</small><h3>Builder</h3>
 <div class="skill"><div><span>App building</span><span>90</span></div><div class="bar"><i style="width:90%"></i></div></div>
@@ -416,11 +506,37 @@ body.locked{overflow:hidden}
 </div></div>
 <p class="hint">Drag to rotate · Double-tap to flip</p>
 <p style="text-align:center"><button class="btn" id="closeModal" style="border-color:#fff;color:#fff">Close</button></p>
-</div></div>
+</div></dialog>
 
+<dialog id="hireModal" aria-label="Hire Saurabh"><form method="dialog" class="hire-card" id="hireForm">
+<button class="hire-x" value="cancel" formnovalidate aria-label="Close">✕</button>
+<div id="hireStep"><div class="kicker">Hire me</div><h3>What shall we build?</h3>
+<label><input type="radio" name="kind" value="An app" checked><span>An app</span></label>
+<label><input type="radio" name="kind" value="A website"><span>A website</span></label>
+<label><input type="radio" name="kind" value="UI design"><span>UI design</span></label>
+<label><input type="radio" name="kind" value="Something else"><span>Something else</span></label>
+<button type="button" class="btn solid" id="writeEmail">Write the email <span class="arr">→</span></button></div>
+<div id="hireDone" hidden><div class="kicker">Almost there</div><h3>Your email app should open.</h3><p class="lead">Just press send there, and I will reply soon.</p><button class="btn solid" value="done">Done</button></div>
+</form></dialog>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-/* loading counter */let ln=0;const li=setInterval(()=>{ln=Math.min(100,ln+Math.ceil(Math.random()*9));$('#loadNum').textContent=String(ln).padStart(3,'0');if(ln>=100){clearInterval(li);setTimeout(()=>$('#loader').classList.add('done'),180)}},42);
+/* loading: pills rise, linear counter, click to enter dark -> light */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const loader=$('#loader');requestAnimationFrame(()=>loader.classList.add('rise'));
+let ln=0;const loadStart=performance.now();
+function loadTick(t){const k=RM?1:Math.min(1,(t-loadStart)/1500);ln=Math.round(k*100);
+$('#loadNum').textContent=String(ln).padStart(3,'0');$('#loadBar').style.width=ln+'%';
+if(k<1)requestAnimationFrame(loadTick);else{const b=$('#enterBtn');b.hidden=false;b.focus({preventScroll:true})}}
+requestAnimationFrame(loadTick);
+let entered=false;
+function enterSite(){if(entered)return;entered=true;loader.classList.add('leaving');
+setTimeout(()=>{loader.classList.add('done');document.body.classList.add('entered');padLoad()},RM?60:620)}
+$('#enterBtn').onclick=enterSite;
+addEventListener('keydown',e=>{if(!entered&&(e.key==='Enter'||e.key===' '))enterSite()});
+/* notepad card loading percent, under a second */
+function padLoad(){let pc=0;const iv=setInterval(()=>{pc=Math.min(100,pc+20);
+$('#role').textContent=pc<100?'Loading the card '+pc+'%':roles[ri];
+if(pc>=100)clearInterval(iv)},RM?10:110)}
 
 /* clock */
 function tick(){const d=new Date(),h=d.getHours()%12||12,t=h+':'+String(d.getMinutes()).padStart(2,'0')+(d.getHours()>=12?'pm':'am');
@@ -433,8 +549,8 @@ setTimeout(()=>{document.body.classList.toggle('dark');c.classList.remove('pulle
 const roles=['Web Developer','App Developer','UI Designer','App Builder','Problem Solver'];let ri=1,flipping=false;
 function flipRole(){if(flipping)return;flipping=true;const p=$('#pad');p.classList.add('flip');
 setTimeout(()=>{ri=(ri+1)%roles.length;$('#role').textContent=roles[ri];
-$('#count').textContent=String(ri+1).padStart(2,'0')+' / 05';p.classList.remove('flip');flipping=false},500)}
-setInterval(flipRole,2800);$('#pad').onclick=flipRole;
+$('#count').textContent=String(ri+1).padStart(2,'0')+' / 05';p.classList.remove('flip');flipping=false},RM?60:540)}
+if(!RM)setInterval(()=>{if(entered)flipRole()},2400);$('#pad').onclick=flipRole;
 /* menu */
 $('#menuBtn').onclick=()=>$('#menu').classList.add('on');
 $$('#menu a,[data-close]').forEach(e=>e.onclick=()=>$('#menu').classList.remove('on'));
@@ -460,7 +576,15 @@ $$('#doors .door').forEach((d,n)=>d.classList.toggle('dim',n!==i));
 $$('#indicators i').forEach((d,n)=>d.classList.toggle('on',n===i))}
 setDoor(0);
 /* tap door: swing open on hinge, then in-place panel (no navigation) */
-let openIdx=-1,panelTimer=null;
+let openIdx=-1,panelTimer=null,doorPushed=false;
+function zoomArch(door,reverse,done){
+  if(RM){setTimeout(done,120);return}
+  const r=door.getBoundingClientRect(),z=document.createElement('div');z.className='door-zoom';
+  const from={left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',borderRadius:'140px 140px 14px 14px'};
+  const to={left:'0px',top:'0px',width:innerWidth+'px',height:innerHeight+'px',borderRadius:'34px 34px 0 0'};
+  Object.assign(z.style,reverse?to:from);document.body.appendChild(z);
+  const a=z.animate([reverse?to:from,reverse?from:to],{duration:500,easing:'cubic-bezier(.45,0,.2,1)',fill:'forwards'});
+  a.onfinish=()=>{z.remove();done()}}
 function openDoor(i){
   if(openIdx===i)return;openIdx=i;const p=projects[i];
   const door=$$('#doors .door')[i];
@@ -469,23 +593,46 @@ function openDoor(i){
   $('#panelCards').innerHTML=p.checks.map((c,n)=>
     `<div class="proj-card"><small>0${n+1} · ${p.plate}</small><b>${c}</b></div>`).join('')
     +`<a class="proj-card live" href="${p.url}" target="_blank" rel="noopener"><b>Open ${p.name} live</b><span class="arr">↗</span></a>`;
-  door.classList.add('opening');
+  observeCards();
+  $('#work').classList.add('fading');door.classList.add('opening');
+  history.pushState({door:i},'','#work');doorPushed=true;
   clearTimeout(panelTimer);
   panelTimer=setTimeout(()=>{door.classList.add('open');
-    const panel=$('#doorPanel');panel.classList.add('on');panel.setAttribute('aria-hidden','false');
-    panel.scrollTop=0;document.body.classList.add('locked')},780);
+    zoomArch(door,false,()=>{const panel=$('#doorPanel');
+      if(!panel.open)panel.showModal();
+      requestAnimationFrame(()=>panel.classList.add('on'));
+      panel.scrollTop=0;document.body.classList.add('locked');
+      $('#doorBack').focus({preventScroll:true})})},RM?80:620);
 }
-function closeDoor(){
+function closeDoor(fromPop=false){
   if(openIdx<0)return;const door=$$('#doors .door')[openIdx];openIdx=-1;
   clearTimeout(panelTimer);
-  const panel=$('#doorPanel');panel.classList.remove('on');panel.setAttribute('aria-hidden','true');
-  document.body.classList.remove('locked');
-  setTimeout(()=>{if(door)door.classList.remove('opening','open')},380);
+  const panel=$('#doorPanel');panel.classList.remove('on');
+  const finish=()=>{if(panel.open)panel.close();document.body.classList.remove('locked');
+    $('#work').classList.remove('fading');
+    if(door){door.classList.remove('opening','open');door.classList.add('settle');
+      setTimeout(()=>door.classList.remove('settle'),600);door.focus({preventScroll:true})}};
+  if(panel.open&&door&&!RM){panel.close();zoomArch(door,true,finish)}
+  else finish();
+  if(doorPushed&&!fromPop){doorPushed=false;history.back()}else doorPushed=false;
 }
+addEventListener('popstate',()=>{if(openIdx>=0)closeDoor(true)});
+$('#doorPanel').addEventListener('cancel',e=>{e.preventDefault();closeDoor()});
 $$('#doors .door').forEach(d=>d.addEventListener('click',()=>openDoor(+d.dataset.i)));
 $('#doorBack').onclick=closeDoor;
-addEventListener('keydown',e=>{if(e.key==='Escape')closeDoor()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&openIdx>=0&&!$('#doorPanel').open)closeDoor()});
 
+/* odometer digit strips */
+(function(){const el=$('#tlCount');el.innerHTML=[0,1].map(()=>'<span class="dig"><b>'+[0,1,2,3,4,5,6,7,8,9].map(n=>'<i>'+n+'</i>').join('')+'</b></span>').join('')+'<span>&nbsp;/ 04</span>'})();
+let odoVal=0;
+function setOdo(v){if(v===odoVal)return;odoVal=v;const str=String(v).padStart(2,'0');
+$$('#tlCount .dig b').forEach((b,i)=>{b.style.transform='translateY(-'+(+str[i]*1.25)+'em)'});
+$('#tlCount').setAttribute('aria-label',str+' of 04')}
+setOdo(1);
+/* headline clip reveal once + project card straighten */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.25});
+$$('h2').forEach(h=>{h.classList.add('reveal');io.observe(h)});
+function observeCards(){$$('.proj-card').forEach((c,i)=>setTimeout(()=>io.observe(c),i*60))}
 /* scroll engine: pinned doors, timeline, spy, ring */
 const work=$('#work'),doors=$('#doors'),story=$('#story'),tl=$('#tl'),arts=$$('#tl article');
 const clamp=v=>Math.max(0,Math.min(1,v));
@@ -504,7 +651,7 @@ let ai=0,best=1e9;
 arts.forEach((a,i)=>{const d=Math.abs(a.getBoundingClientRect().top-vh*.45);if(d<best){best=d;ai=i}});
 arts.forEach((a,i)=>a.classList.toggle('active',i===ai));
 $('#tlYear').textContent=arts[ai].dataset.year;
-$('#tlCount').textContent=String(ai+1).padStart(2,'0')+' / 04';
+setOdo(ai+1);
 const doc=document.documentElement,p=clamp(scrollY/(doc.scrollHeight-vh));
 $('#ring').style.strokeDashoffset=151*(1-p);
 $('#toTop').classList.toggle('show',scrollY>vh*.8);
@@ -512,8 +659,9 @@ const ids=['home','work','story','ability','contact'];let cur='home';
 ids.forEach(id=>{const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<vh*.5)cur=id});
 if(location.hash!=='#'+cur)history.replaceState(null,'','#'+cur);
 }
-addEventListener('scroll',()=>requestAnimationFrame(onScroll),{passive:true});
+addEventListener('scroll',()=>{requestAnimationFrame(onScroll);const h=$('#swipeHint');if(h&&scrollY>innerHeight*.4)h.classList.add('gone')},{passive:true});
 addEventListener('resize',onScroll);onScroll();
+
 $('#toTop').onclick=()=>scrollTo({top:0,behavior:'smooth'});
 /* ability card modal: sparkles, drag rotate, double-tap flip */
 const modal=$('#modal'),card=$('#bigCard');let rotY=0,rotX=0,flipped=false,drag=null;
@@ -521,10 +669,10 @@ $$('.face').forEach(f=>{for(let i=0;i<14;i++){const s=document.createElement('sp
 s.className='spark';s.textContent='✦';s.style.left=Math.random()*92+'%';s.style.top=Math.random()*92+'%';
 s.style.fontSize=(9+Math.random()*13)+'px';s.style.animationDelay=(Math.random()*1.6)+'s';f.appendChild(s)}});
 function applyCard(){card.style.transform=`rotateY(${rotY+(flipped?180:0)}deg) rotateX(${rotX}deg)`}
-const openCard=()=>{modal.classList.add('on');rotY=0;rotX=0;flipped=false;applyCard()};
+const openCard=()=>{if(!modal.open)modal.showModal();modal.classList.add('on');rotY=0;rotX=0;flipped=false;applyCard()};
 $('#cardBtn').onclick=openCard;$('#cardBtn2').onclick=openCard;$('#miniCard').onclick=openCard;
-$('#closeModal').onclick=()=>modal.classList.remove('on');
-modal.onclick=e=>{if(e.target===modal)modal.classList.remove('on')};
+$('#closeModal').onclick=()=>{modal.classList.remove('on');if(modal.open)modal.close()};
+modal.onclick=e=>{if(e.target===modal){modal.classList.remove('on');modal.close()}};
 card.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,ry:rotY,rx:rotX};card.setPointerCapture(e.pointerId)});
 card.addEventListener('pointermove',e=>{if(!drag)return;
 rotY=drag.ry+(e.clientX-drag.x)*.45;rotX=Math.max(-28,Math.min(28,drag.rx-(e.clientY-drag.y)*.3));applyCard()});
@@ -532,4 +680,13 @@ card.addEventListener('pointerup',()=>{drag=null;rotY=0;rotX=0;applyCard()});
 card.addEventListener('dblclick',()=>{flipped=!flipped;applyCard()});
 let lastTap=0;card.addEventListener('pointerup',()=>{const n=Date.now();
 if(n-lastTap<320){flipped=!flipped;applyCard()}lastTap=n});
+
+/* hire modal flow */
+const hire=$('#hireModal');let hireFrom=null;
+$$('.hireBtn').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();hireFrom=a;
+$('#hireStep').hidden=false;$('#hireDone').hidden=true;hire.showModal()}));
+$('#writeEmail').onclick=()=>{const kind=document.querySelector('input[name=kind]:checked').value;
+location.href='mailto:saurabh@myagent.mx?subject='+encodeURIComponent('Hire: '+kind)+'&body='+encodeURIComponent('Hi Saurabh, I want '+kind.toLowerCase()+'. ');
+$('#hireStep').hidden=true;$('#hireDone').hidden=false};
+hire.addEventListener('close',()=>{if(hireFrom)hireFrom.focus({preventScroll:true})});
 </script></body></html>
