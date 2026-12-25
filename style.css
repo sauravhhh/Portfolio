@@ -459,3 +459,10 @@ body.entered main,body.entered header,body.entered #cord{opacity:1!important}
  .hero .btn:not(.solid){padding:0 20px}
  .hero .btn .arr{width:44px;height:44px}
 }
+
+/* notebook role/counter: reserve counter row inside sheet so long roles never overlap 01/05 */
+.pad{padding-bottom:24px}
+.pad .sheet{position:relative;padding-bottom:30px}
+#role{font-size:clamp(30px,10.2vw,56px);line-height:1.08}
+#count{right:0;bottom:3px;line-height:1}
+@media(max-width:430px){.pad{padding-left:20px;padding-right:20px}}
