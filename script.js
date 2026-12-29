@@ -18,7 +18,7 @@ if(pc>=100)clearInterval(iv)},RM?10:110)}
 
 /* clock */
 function tick(){const d=new Date(),h=d.getHours()%12||12,t=h+':'+String(d.getMinutes()).padStart(2,'0')+(d.getHours()>=12?'pm':'am');
-$('#footClock').textContent='Local time '+t}
+}
 tick();setInterval(tick,20000);
 /* pull cord: real drag, rope stretches from fixed anchor (never breaks/detaches),
    switch clicks at threshold, spring bounce + sway on release */

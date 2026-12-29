@@ -473,3 +473,7 @@ body.entered main,body.entered header,body.entered #cord{opacity:1!important}
 #role{line-height:1.08;white-space:nowrap}
 #count{position:absolute;right:22px;bottom:14px;line-height:1;transform:none;transition:none;z-index:2}
 @media(max-width:430px){#count{right:20px}}
+
+body:not(.dark) footer{background:#f3e9d5;color:#161616}
+body:not(.dark) footer .btn{border-color:#161616;color:#161616}
+body:not(.dark) footer .btn.solid{background:#161616;color:#f3e9d5}
