@@ -18,7 +18,7 @@ if(pc>=100)clearInterval(iv)},RM?10:110)}
 
 /* clock */
 function tick(){const d=new Date(),h=d.getHours()%12||12,t=h+':'+String(d.getMinutes()).padStart(2,'0')+(d.getHours()>=12?'pm':'am');
-$('#clock').textContent=t;$('#footClock').textContent='Local time '+t}
+$('#footClock').textContent='Local time '+t}
 tick();setInterval(tick,20000);
 /* pull cord: real drag, rope stretches from fixed anchor (never breaks/detaches),
    switch clicks at threshold, spring bounce + sway on release */
@@ -197,24 +197,6 @@ addEventListener('scroll',()=>{requestAnimationFrame(onScroll);const h=$('#swipe
 addEventListener('resize',onScroll);onScroll();
 
 $('#toTop').onclick=()=>scrollTo({top:0,behavior:'smooth'});
-/* ability card modal: sparkles, drag rotate, double-tap flip */
-const modal=$('#modal'),card=$('#bigCard');let rotY=0,rotX=0,flipped=false,drag=null;
-$$('.face').forEach(f=>{for(let i=0;i<14;i++){const s=document.createElement('span');
-s.className='spark';s.textContent='✦';s.style.left=Math.random()*92+'%';s.style.top=Math.random()*92+'%';
-s.style.fontSize=(9+Math.random()*13)+'px';s.style.animationDelay=(Math.random()*1.6)+'s';f.appendChild(s)}});
-function applyCard(){card.style.transform=`rotateY(${rotY+(flipped?180:0)}deg) rotateX(${rotX}deg)`}
-const openCard=()=>{if(!modal.open)modal.showModal();modal.classList.add('on');rotY=0;rotX=0;flipped=false;applyCard()};
-$('#cardBtn').onclick=openCard;$('#cardBtn2').onclick=openCard;$('#miniCard').onclick=openCard;
-$('#closeModal').onclick=()=>{modal.classList.remove('on');if(modal.open)modal.close()};
-modal.onclick=e=>{if(e.target===modal){modal.classList.remove('on');modal.close()}};
-card.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,ry:rotY,rx:rotX};card.setPointerCapture(e.pointerId)});
-card.addEventListener('pointermove',e=>{if(!drag)return;
-rotY=drag.ry+(e.clientX-drag.x)*.45;rotX=Math.max(-28,Math.min(28,drag.rx-(e.clientY-drag.y)*.3));applyCard()});
-card.addEventListener('pointerup',()=>{drag=null;rotY=0;rotX=0;applyCard()});
-card.addEventListener('dblclick',()=>{flipped=!flipped;applyCard()});
-let lastTap=0;card.addEventListener('pointerup',()=>{const n=Date.now();
-if(n-lastTap<320){flipped=!flipped;applyCard()}lastTap=n});
-
 /* hire modal flow */
 const hire=$('#hireModal');let hireFrom=null;
 $$('.hireBtn').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();hireFrom=a;
